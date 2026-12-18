@@ -5,13 +5,15 @@ anime illustrations or realistic portraits, from a short description and a few m
 
 **Adults only.** Every character is an adult and the safety lock cannot be turned off.
 
-**[Português](README.pt-BR.md)** · [Quickstart](docs/quickstart.md) · [Installation](docs/install.md) · [Handoff to an LLM](LLM.md)
+**[Português](README.pt-BR.md)** · [Quickstart](docs/quickstart.md) · [Installation](docs/install.md) · [Handoff to an LLM](LLM.md) · [Your own nodes](docs/custom-nodes.md)
 
-> **Looking for the adult (18+) edition?** It includes explicit options and is not published here. It can be obtained from the creator: see [Ko-fi](https://ko-fi.com/mathiasrahmeier).
+> **Looking for the adult (18+) edition?** It includes explicit options and is not published here. It can be obtained from the creator on request: mathias.gomesrah@gmail.com.
 
 ## Examples
 
 <img src="docs/gallery/textura.png" height="260" alt="textura"> <img src="docs/gallery/anime.png" height="260" alt="anime"> <img src="docs/gallery/real.png" height="260" alt="real"> <img src="docs/gallery/knight.png" height="260" alt="knight"> <img src="docs/gallery/detective.png" height="260" alt="detective"> <img src="docs/gallery/gameboy.png" height="260" alt="gameboy">
+
+<img src="docs/gallery/cena-floresta.png" height="260" alt="cena-floresta"> <img src="docs/gallery/cena-cafe.png" height="260" alt="cena-cafe"> <img src="docs/gallery/cena-rua-noite.png" height="260" alt="cena-rua-noite"> <img src="docs/gallery/cena-biblioteca.png" height="260" alt="cena-biblioteca">
 
 **[Full gallery, with the fields used](docs/GALLERY.md)**
 
@@ -91,6 +93,8 @@ is removed and, for sprites, the picture is reduced to true pixel art (one pixel
 
 Images go to `ComfyUI/output/CharLab/<name>/`, together with an enlarged copy.
 
+Every step is optional: *Generate* outputs a normal image, so you can skip *Remove background* and *Pixelate*, keep a scene background, or write [your own node](docs/custom-nodes.md).
+
 ## Ready-made workflows
 
 In the CharLab tab, or **Workflow -> Browse Templates -> CharLab**:
@@ -100,7 +104,7 @@ In the CharLab tab, or **Workflow -> Browse Templates -> CharLab**:
 ## Writing prompts
 
 Use short English tags, one idea each: `1girl, adult woman, silver hair, green eyes`. Order: who, look, outfit,
-pose, place. Put what you do not want in **avoid**. Weigh a tag with `(red eyes:1.3)`. Keep the seed to compare
+pose, place. Put what you do not want in **avoid**. Weigh a tag with `(red eyes:1.3)`. In realistic images, "mature", "30 years old" and silver or white hair make the model draw an older woman: write `young adult woman, 25 years old, youthful face` and put `old, elderly, wrinkles` in **avoid**. Keep the seed to compare
 one change; change it for a new variation. The menus handle pose and camera for you.
 
 ## Same character every time

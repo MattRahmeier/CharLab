@@ -6,13 +6,15 @@ computador.
 
 **Só adultos.** Todo personagem é adulto e a trava de segurança não tem como desligar.
 
-**[English](README.md)** · [Início rápido](docs/quickstart.pt-BR.md) · [Instalação](docs/install.pt-BR.md) · [Entregar a uma LLM](LLM.pt-BR.md)
+**[English](README.md)** · [Início rápido](docs/quickstart.pt-BR.md) · [Instalação](docs/install.pt-BR.md) · [Entregar a uma LLM](LLM.pt-BR.md) · [Seus próprios nós](docs/custom-nodes.pt-BR.md)
 
-> **Procurando a edição adulta (18+)?** Ela tem opções explícitas e não é publicada aqui. Pode ser adquirida com o criador: veja o [Ko-fi](https://ko-fi.com/mathiasrahmeier).
+> **Procurando a edição adulta (18+)?** Ela tem opções explícitas e não é publicada aqui. Pode ser adquirida com o criador, sob consulta: mathias.gomesrah@gmail.com.
 
 ## Exemplos
 
 <img src="docs/gallery/textura.png" height="260" alt="textura"> <img src="docs/gallery/anime.png" height="260" alt="anime"> <img src="docs/gallery/real.png" height="260" alt="real"> <img src="docs/gallery/knight.png" height="260" alt="knight"> <img src="docs/gallery/detective.png" height="260" alt="detective"> <img src="docs/gallery/gameboy.png" height="260" alt="gameboy">
+
+<img src="docs/gallery/cena-floresta.png" height="260" alt="cena-floresta"> <img src="docs/gallery/cena-cafe.png" height="260" alt="cena-cafe"> <img src="docs/gallery/cena-rua-noite.png" height="260" alt="cena-rua-noite"> <img src="docs/gallery/cena-biblioteca.png" height="260" alt="cena-biblioteca">
 
 **[Galeria completa, com os campos usados](docs/GALLERY.pt-BR.md)**
 
@@ -64,10 +66,12 @@ removido e, no sprite, a imagem vira pixel art de verdade (1 pixel por bloco, pa
 
 Cada nó tem padrões bons: preencha só o que quiser mudar. As imagens saem em `ComfyUI/output/CharLab/<nome>/`.
 
+Cada etapa é opcional: o *Gerar* entrega uma imagem comum, então dá para pular *Tirar o fundo* e *Pixelar*, manter o cenário ou escrever [o seu próprio nó](docs/custom-nodes.pt-BR.md).
+
 ## Como escrever o prompt
 
 Tags curtas em inglês, uma ideia cada: `1girl, adult woman, silver hair, green eyes`. Ordem: quem, aparência,
-roupa, pose, lugar. O que não quer vai em **evitar**. Para reforçar: `(red eyes:1.3)`. Deixe a seed parada para
+roupa, pose, lugar. O que não quer vai em **evitar**. Para reforçar: `(red eyes:1.3)`. Em imagens realistas, "mature", "30 years old" e cabelo prata ou branco fazem o modelo desenhar uma mulher mais velha: escreva `young adult woman, 25 years old, youthful face` e ponha `old, elderly, wrinkles` em **evitar**. Deixe a seed parada para
 comparar uma mudança e troque-a para outra variação.
 
 ## O mesmo personagem sempre

@@ -22,7 +22,7 @@ Every picture next to the fields that made it. Anything not listed was left at i
 
 <table><tr>
 <td width="260"><img src="gallery/real.png" width="240" alt="Realistic (needs Krea2)"></td>
-<td>appearance: <code>1girl, solo, adult woman, mature female, 30 years old, long silver hair, green eyes, gentle smile</code><br>outfit: <code>dark green cloak, white blouse, brown leather corset belt, brown trousers, leather boots</code><br>image type: <code>realistic (photo)</code><br>seed: <code>7100</code></td>
+<td>appearance: <code>1girl, solo, young adult woman, 25 years old, youthful fresh face, smooth skin, glossy dyed platinum silver hair with straight bangs, green eyes, gentle smile</code><br>outfit: <code>dark green cloak, white blouse, brown leather corset belt, brown trousers, leather boots</code><br>image type: <code>realistic (photo)</code><br>avoid: <code>old, elderly, wrinkles, mature female</code><br>seed: <code>7100</code></td>
 </tr></table>
 
 ## Bust portrait
@@ -79,4 +79,25 @@ Every picture next to the fields that made it. Anything not listed was left at i
 <table><tr>
 <td width="260"><img src="gallery/detective.png" width="240" alt="Detective, pixel art"></td>
 <td>appearance: <code>1girl, solo, adult woman, mature female, 35 years old, short brown hair, glasses, brown eyes, serious</code><br>outfit: <code>long tan trench coat, white shirt, black necktie, black trousers, black shoes</code><br>pixel style: <code>Textured pixel art</code><br>colors (palette): <code>free (no palette)</code><br>sprite size: <code>fine</code><br>extra style strength: <code>0.8</code><br>seed: <code>8200</code></td>
+</tr></table>
+
+## With a scene (background kept)
+
+The *Scene* field draws the place and skips the cut-out. Same sheets as above, one extra field.
+
+<table><tr>
+<td width="260"><img src="gallery/cena-floresta.png" width="240" alt="Forest"></td>
+<td>appearance: <code>1girl, solo, adult woman, mature female, 30 years old, long silver hair, green eyes, gentle smile</code><br>outfit: <code>dark green cloak, white blouse, brown leather corset belt, brown trousers, leather boots</code><br>scene: <code>forest</code><br>pixel style: <code>Textured pixel art</code><br>seed: <code>7100</code></td>
+</tr></table>
+<table><tr>
+<td width="260"><img src="gallery/cena-cafe.png" width="240" alt="Cafe"></td>
+<td>appearance: <code>1girl, solo, adult woman, mature female, 35 years old, short brown hair, glasses, brown eyes, serious</code><br>outfit: <code>long tan trench coat, white shirt, black necktie, black trousers, black shoes</code><br>scene: <code>cafe</code><br>pixel style: <code>Textured pixel art</code><br>seed: <code>8200</code></td>
+</tr></table>
+<table><tr>
+<td width="260"><img src="gallery/cena-rua-noite.png" width="240" alt="Street at night, anime"></td>
+<td>appearance: <code>1girl, solo, adult woman, mature female, 35 years old, short brown hair, glasses, brown eyes, serious</code><br>outfit: <code>long tan trench coat, white shirt, black necktie, black trousers, black shoes</code><br>scene: <code>street (night)</code><br>image type: <code>anime</code><br>seed: <code>8200</code></td>
+</tr></table>
+<table><tr>
+<td width="260"><img src="gallery/cena-biblioteca.png" width="240" alt="Library"></td>
+<td>appearance: <code>1boy, solo, adult man, mature male, 40 years old, short black hair, beard, brown eyes, calm</code><br>outfit: <code>steel plate armor, red cape, leather gloves, greaves</code><br>scene: <code>library (books)</code><br>pixel style: <code>Textured pixel art</code><br>seed: <code>8200</code></td>
 </tr></table>
