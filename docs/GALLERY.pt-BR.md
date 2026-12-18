@@ -85,13 +85,15 @@ Cada imagem ao lado dos campos que a geraram. O que não aparece ficou no padrã
 
 O campo *Cenário* desenha o lugar e dispensa o recorte. As mesmas fichas de cima, com um campo a mais.
 
+Uma imagem-base mais suave dá resultado mais limpo: a imagem gerada fica só levemente pixelada (força do estilo extra 0,3, tamanho *alta*) e o nó Pixelar faz o trabalho de verdade. Estilo forte somado ao nó pixeliza duas vezes e queima a imagem.
+
 <table><tr>
 <td width="260"><img src="gallery/cena-floresta.png" width="240" alt="Floresta"></td>
-<td>aparência: <code>1girl, solo, adult woman, mature female, 30 years old, long silver hair, green eyes, gentle smile</code><br>roupa: <code>dark green cloak, white blouse, brown leather corset belt, brown trousers, leather boots</code><br>cenário: <code>floresta</code><br>estilo de pixel: <code>Pixel art com textura</code><br>seed: <code>7100</code></td>
+<td>aparência: <code>1girl, solo, adult woman, mature female, 30 years old, long silver hair, green eyes, gentle smile</code><br>roupa: <code>dark green cloak, white blouse, brown leather corset belt, brown trousers, leather boots</code><br>cenário: <code>floresta</code><br>estilo de pixel: <code>Pixel art com textura</code><br>tamanho do sprite: <code>alta</code><br>força do estilo extra: <code>0.3</code><br>grade: <code>3</code><br>seed: <code>7100</code></td>
 </tr></table>
 <table><tr>
 <td width="260"><img src="gallery/cena-cafe.png" width="240" alt="Cafeteria"></td>
-<td>aparência: <code>1girl, solo, adult woman, mature female, 35 years old, short brown hair, glasses, brown eyes, serious</code><br>roupa: <code>long tan trench coat, white shirt, black necktie, black trousers, black shoes</code><br>cenário: <code>cafeteria</code><br>estilo de pixel: <code>Pixel art com textura</code><br>seed: <code>8200</code></td>
+<td>aparência: <code>1girl, solo, adult woman, mature female, 35 years old, short brown hair, glasses, brown eyes, serious</code><br>roupa: <code>long tan trench coat, white shirt, black necktie, black trousers, black shoes</code><br>cenário: <code>cafeteria</code><br>estilo de pixel: <code>Pixel art com textura</code><br>tamanho do sprite: <code>alta</code><br>força do estilo extra: <code>0.3</code><br>grade: <code>3</code><br>seed: <code>8200</code></td>
 </tr></table>
 <table><tr>
 <td width="260"><img src="gallery/cena-rua-noite.png" width="240" alt="Rua à noite, anime"></td>
@@ -99,5 +101,5 @@ O campo *Cenário* desenha o lugar e dispensa o recorte. As mesmas fichas de cim
 </tr></table>
 <table><tr>
 <td width="260"><img src="gallery/cena-biblioteca.png" width="240" alt="Biblioteca"></td>
-<td>aparência: <code>1boy, solo, adult man, mature male, 40 years old, short black hair, beard, brown eyes, calm</code><br>roupa: <code>steel plate armor, red cape, leather gloves, greaves</code><br>cenário: <code>biblioteca (livros)</code><br>estilo de pixel: <code>Pixel art com textura</code><br>seed: <code>8200</code></td>
+<td>aparência: <code>1boy, solo, adult man, mature male, 40 years old, short black hair, beard, brown eyes, calm</code><br>roupa: <code>steel plate armor, red cape, leather gloves, greaves</code><br>cenário: <code>biblioteca (livros)</code><br>estilo de pixel: <code>Pixel art com textura</code><br>tamanho do sprite: <code>alta</code><br>força do estilo extra: <code>0.3</code><br>grade: <code>3</code><br>seed: <code>8200</code></td>
 </tr></table>

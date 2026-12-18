@@ -104,7 +104,9 @@ In the CharLab tab, or **Workflow -> Browse Templates -> CharLab**:
 ## Writing prompts
 
 Use short English tags, one idea each: `1girl, adult woman, silver hair, green eyes`. Order: who, look, outfit,
-pose, place. Put what you do not want in **avoid**. Weigh a tag with `(red eyes:1.3)`. In realistic images, "mature", "30 years old" and silver or white hair make the model draw an older woman: write `young adult woman, 25 years old, youthful face` and put `old, elderly, wrinkles` in **avoid**. Keep the seed to compare
+pose, place. Put what you do not want in **avoid**. Weigh a tag with `(red eyes:1.3)`. In realistic images, "mature", "30 years old" and silver or white hair make the model draw an older woman: write `young adult woman, 25 years old, youthful face` and put `old, elderly, wrinkles` in **avoid**.
+
+Do not pixelate twice: keep *extra style strength* low (about 0.3) with size *high*, and let the Pixelate node do the work. A strong style on top of the node fries the picture. The scene pictures in the [gallery](docs/GALLERY.md) use this recipe. Do not over-pixelate: keep *extra style strength* low (about 0.3) and size *high*, and let the Pixelate node do the work, or the picture is pixelated twice and looks fried. Keep the seed to compare
 one change; change it for a new variation. The menus handle pose and camera for you.
 
 ## Same character every time

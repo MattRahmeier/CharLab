@@ -71,7 +71,9 @@ Cada etapa é opcional: o *Gerar* entrega uma imagem comum, então dá para pula
 ## Como escrever o prompt
 
 Tags curtas em inglês, uma ideia cada: `1girl, adult woman, silver hair, green eyes`. Ordem: quem, aparência,
-roupa, pose, lugar. O que não quer vai em **evitar**. Para reforçar: `(red eyes:1.3)`. Em imagens realistas, "mature", "30 years old" e cabelo prata ou branco fazem o modelo desenhar uma mulher mais velha: escreva `young adult woman, 25 years old, youthful face` e ponha `old, elderly, wrinkles` em **evitar**. Deixe a seed parada para
+roupa, pose, lugar. O que não quer vai em **evitar**.
+
+Não pixelize duas vezes: deixe a *força do estilo extra* baixa (uns 0,3) com tamanho *alta* e deixe o nó Pixelar fazer o trabalho. Estilo forte somado ao nó queima a imagem. As cenas da [galeria](docs/GALLERY.pt-BR.md) usam essa receita. Para reforçar: `(red eyes:1.3)`. Em imagens realistas, "mature", "30 years old" e cabelo prata ou branco fazem o modelo desenhar uma mulher mais velha: escreva `young adult woman, 25 years old, youthful face` e ponha `old, elderly, wrinkles` em **evitar**. Deixe a seed parada para
 comparar uma mudança e troque-a para outra variação.
 
 ## O mesmo personagem sempre
