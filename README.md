@@ -15,6 +15,10 @@ anime illustrations or realistic portraits, from a short description and a few m
 
 <img src="docs/gallery/cena-floresta.png" height="260" alt="cena-floresta"> <img src="docs/gallery/cena-cafe.png" height="260" alt="cena-cafe"> <img src="docs/gallery/cena-rua-noite.png" height="260" alt="cena-rua-noite"> <img src="docs/gallery/cena-biblioteca.png" height="260" alt="cena-biblioteca">
 
+**Change an outfit, keep the pose** (*Change a part (inpaint)*: paint the area, get new versions):
+
+<img src="docs/gallery/inpaint.png" width="720" alt="Painted area, original, two inpaint results">
+
 **[Full gallery, with the fields used](docs/GALLERY.md)**
 
 ![The CharLab nodes](docs/img/nodes.png)

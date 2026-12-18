@@ -16,6 +16,10 @@ computador.
 
 <img src="docs/gallery/cena-floresta.png" height="260" alt="cena-floresta"> <img src="docs/gallery/cena-cafe.png" height="260" alt="cena-cafe"> <img src="docs/gallery/cena-rua-noite.png" height="260" alt="cena-rua-noite"> <img src="docs/gallery/cena-biblioteca.png" height="260" alt="cena-biblioteca">
 
+**Trocar a roupa, mantendo a pose** (*Trocar uma parte (inpaint)*: pinte a área e receba novas versões):
+
+<img src="docs/gallery/inpaint.png" width="720" alt="Área pintada, original e dois resultados do inpaint">
+
 **[Galeria completa, com os campos usados](docs/GALLERY.pt-BR.md)**
 
 ![Os nós do CharLab](docs/img/nodes.png)

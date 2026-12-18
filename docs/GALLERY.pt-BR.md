@@ -103,3 +103,9 @@ Uma imagem-base mais suave dá resultado mais limpo: a imagem gerada fica só le
 <td width="260"><img src="gallery/cena-biblioteca.png" width="240" alt="Biblioteca"></td>
 <td>aparência: <code>1boy, solo, adult man, mature male, 40 years old, short black hair, beard, brown eyes, calm</code><br>roupa: <code>steel plate armor, red cape, leather gloves, greaves</code><br>cenário: <code>biblioteca (livros)</code><br>estilo de pixel: <code>Pixel art com textura</code><br>tamanho do sprite: <code>alta</code><br>força do estilo extra: <code>0.3</code><br>grade: <code>3</code><br>seed: <code>8200</code></td>
 </tr></table>
+
+## Trocar a roupa (inpaint)
+
+Pinte a área em *Trocar uma parte (inpaint)* e só ela é redesenhada; a pose fica pixel a pixel. Da esquerda para a direita: área pintada, original e dois resultados.
+
+<img src="gallery/inpaint.png" width="720" alt="inpaint">

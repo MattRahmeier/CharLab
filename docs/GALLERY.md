@@ -103,3 +103,9 @@ A softer base image gives a cleaner result: the generated picture is only lightl
 <td width="260"><img src="gallery/cena-biblioteca.png" width="240" alt="Library"></td>
 <td>appearance: <code>1boy, solo, adult man, mature male, 40 years old, short black hair, beard, brown eyes, calm</code><br>outfit: <code>steel plate armor, red cape, leather gloves, greaves</code><br>scene: <code>library (books)</code><br>pixel style: <code>Textured pixel art</code><br>sprite size: <code>high</code><br>extra style strength: <code>0.3</code><br>grid: <code>3</code><br>seed: <code>8200</code></td>
 </tr></table>
+
+## Change an outfit (inpaint)
+
+Paint the area in *Change a part (inpaint)* and only that part is redrawn; the pose stays pixel for pixel. Left to right: painted area, original, two results.
+
+<img src="gallery/inpaint.png" width="720" alt="inpaint">
