@@ -1,0 +1,1189 @@
+{
+  "tipos": {
+    "sprite (pixel art)": {
+      "familia": "sdxl",
+      "pixelar": true,
+      "prompt": "tags"
+    },
+    "anime": {
+      "familia": "sdxl",
+      "pixelar": false,
+      "prompt": "tags",
+      "lora": "nenhuma",
+      "positivo": "anime coloring, detailed illustration, masterpiece, high score, great score, absurdres",
+      "negativo": "pixel art, pixelated, jpeg artifacts, sketch"
+    },
+    "realista (foto)": {
+      "familia": "krea2",
+      "pixelar": false,
+      "prompt": "frase",
+      "unets": [
+        {
+          "arquivo": "krea2_turbo_int8_convrot.safetensors",
+          "passos": 8,
+          "cfg": 1.0
+        },
+        {
+          "arquivo": "Realism by Stable Yogi Krea2 V3.0 Extended Civ INT8-ConvRot C85.safetensors",
+          "passos": 12,
+          "cfg": 1.5
+        }
+      ],
+      "clip": "qwen3vl_4b_fp8_scaled.safetensors",
+      "clip_tipo": "krea2",
+      "vae": "qwen_image_vae.safetensors",
+      "sampler": "euler",
+      "scheduler": "simple",
+      "positivo": "photorealistic photograph, natural skin texture, realistic lighting, sharp focus, high detail",
+      "negativo": "anime, cartoon, illustration, drawing, painting, 3d render, cgi, doll, plastic skin, deformed, extra limbs, extra fingers, blurry, watermark, text",
+      "tira_negativo": [
+        "3d",
+        "realistic photo",
+        "realistic"
+      ]
+    }
+  },
+  "estilos": {
+    "Retrô PC-98": {
+      "positivo": "pixel art, retro artstyle, 1990s (style), clean pixel art, flat colors, dark outline, cel shading, limited palette, masterpiece, high score, great score, absurdres",
+      "negativo": "(dithering:1.4), (halftone:1.3), (checkered pattern:1.2), crosshatching, (noise:1.2), film grain, jpeg artifacts",
+      "passos": 28,
+      "cfg": 5.0
+    },
+    "Pixel art limpo": {
+      "positivo": "pixel art, clean pixel art, flat colors, muted colors, (natural colors:1.2), (fair skin:1.1), natural skin tone, neutral daylight, soft lighting, dark outline, cel shading, limited palette, masterpiece, high score, great score, absurdres",
+      "negativo": "(dithering:1.4), (halftone:1.3), (checkered pattern:1.2), crosshatching, (noise:1.2), film grain, jpeg artifacts, retro artstyle, (blue tint:1.2), (blue skin:1.3), cyan tint, (pink tint:1.2), (pink skin:1.2), orange tint, cold colors, (monochrome:1.3), sepia, grayscale, washed out, (oversaturated:1.4), (neon colors:1.3), garish colors, rainbow colors",
+      "passos": 28,
+      "cfg": 5.0
+    },
+    "Pixel art com textura": {
+      "positivo": "pixel art, detailed pixel art, dark outline, soft shading, masterpiece, high score, great score, absurdres",
+      "negativo": "jpeg artifacts, blurry",
+      "passos": 28,
+      "cfg": 5.0
+    }
+  },
+  "enquadramentos": {
+    "corpo inteiro": {
+      "tags": "standing, looking at viewer",
+      "negativo": "cropped, out of frame, cropped feet",
+      "largura": 832,
+      "altura": 1216,
+      "busto": false,
+      "corte": "(full body:1.15)"
+    },
+    "busto": {
+      "tags": "front view, facing viewer, looking at viewer, symmetrical face",
+      "negativo": "(full body:1.3), (close-up:1.3), (face focus:1.2), legs, feet, cropped head, head out of frame",
+      "largura": 832,
+      "altura": 1216,
+      "busto": true,
+      "corte": "(cowboy shot:1.2), upper body"
+    },
+    "foto candid (distraída)": {
+      "tags": "candid, looking away, unaware, from side, absorbed in activity",
+      "negativo": "looking at viewer, posing, selfie, holding phone",
+      "largura": 832,
+      "altura": 1216,
+      "busto": false,
+      "corte": "(cowboy shot:1.2)"
+    },
+    "foto de tripé (timer)": {
+      "tags": "standing, posing, looking at viewer, photo shoot, straight-on",
+      "negativo": "selfie, holding phone, cropped, out of frame",
+      "largura": 832,
+      "altura": 1216,
+      "busto": false,
+      "corte": "(full body:1.15)"
+    },
+    "foto posada (outra pessoa)": {
+      "tags": "posing, looking at viewer, contrapposto, photo shoot",
+      "negativo": "selfie, holding phone, cropped head",
+      "largura": 832,
+      "altura": 1216,
+      "busto": false,
+      "corte": "(cowboy shot:1.2)"
+    },
+    "selfie (de baixo)": {
+      "tags": "selfie, pov, arm extended, reaching towards viewer, foreshortening, from below, looking down, looking at viewer",
+      "negativo": "(holding phone:1.4), (phone:1.4), (smartphone:1.4), (cellphone:1.4), camera, full body, cropped head, mirror",
+      "largura": 896,
+      "altura": 1152,
+      "busto": false,
+      "corte": "(upper body:1.2)"
+    },
+    "selfie (de cima)": {
+      "tags": "selfie, pov, arm extended, reaching towards viewer, foreshortening, from above, looking up, looking at viewer",
+      "negativo": "(holding phone:1.4), (phone:1.4), (smartphone:1.4), (cellphone:1.4), camera, full body, cropped head, mirror",
+      "largura": 896,
+      "altura": 1152,
+      "busto": false,
+      "corte": "(upper body:1.2)"
+    },
+    "selfie (de frente)": {
+      "tags": "selfie, pov, arm extended, reaching towards viewer, foreshortening, looking at viewer, from front",
+      "negativo": "(holding phone:1.4), (phone:1.4), (smartphone:1.4), (cellphone:1.4), camera, full body, cropped head, mirror",
+      "largura": 896,
+      "altura": 1152,
+      "busto": false,
+      "corte": "(upper body:1.2)"
+    },
+    "selfie (de lado)": {
+      "tags": "selfie, pov, arm extended, reaching towards viewer, foreshortening, from side, looking at viewer",
+      "negativo": "(holding phone:1.4), (phone:1.4), (smartphone:1.4), (cellphone:1.4), camera, full body, cropped head, mirror",
+      "largura": 896,
+      "altura": 1152,
+      "busto": false,
+      "corte": "(upper body:1.2)"
+    },
+    "selfie no espelho": {
+      "tags": "mirror selfie, holding phone, smartphone, phone covering face partially, looking at phone",
+      "negativo": "multiple girls, multiple boys, cropped head",
+      "largura": 832,
+      "altura": 1216,
+      "busto": false,
+      "corte": "(cowboy shot:1.2)"
+    }
+  },
+  "niveis_roupa": [
+    {
+      "nome": "roupa de banho",
+      "positivo": "swimsuit, bikini",
+      "positivo_m": "swim trunks, topless male",
+      "negativo": "nude, nipples, pussy, penis, nsfw, sex",
+      "substitui_roupa": true,
+      "intima": {
+        "base": "swimsuit",
+        "base_m": "swim trunks, topless male"
+      }
+    },
+    {
+      "nome": "roupa de banho",
+      "positivo": "swimsuit, bikini",
+      "positivo_m": "swim trunks, topless male",
+      "negativo": "nude, nipples, pussy, penis, nsfw, sex",
+      "substitui_roupa": true,
+      "intima": {
+        "base": "swimsuit",
+        "base_m": "swim trunks, topless male"
+      }
+    },
+    {
+      "nome": "roupa de banho",
+      "positivo": "swimsuit, bikini",
+      "positivo_m": "swim trunks, topless male",
+      "negativo": "nude, nipples, pussy, penis, nsfw, sex",
+      "substitui_roupa": true,
+      "intima": {
+        "base": "swimsuit",
+        "base_m": "swim trunks, topless male"
+      }
+    },
+    {
+      "nome": "leve",
+      "positivo": "light clothing, bare shoulders, bare arms",
+      "positivo_m": "light clothing, bare arms",
+      "negativo": "nude, nipples, pussy, penis, nsfw, sex, underwear",
+      "substitui_roupa": false
+    },
+    {
+      "nome": "completa",
+      "positivo": "",
+      "positivo_m": "",
+      "negativo": "nude, nipples, pussy, penis, nsfw, sex, underwear",
+      "substitui_roupa": false
+    }
+  ],
+  "negativo_base": "lowres, bad anatomy, bad hands, extra digits, fewer digits, extra arms, text, signature, watermark, logo, blurry, scenery, shadow, gradient background, 3d, realistic photo, (halo:1.4), (circle background:1.4), (circle:1.3), (circular frame:1.3), (aura:1.3), (round background:1.3), nimbus, light ring, sunburst, mandala, decorative background, ornate background, (picture frame:1.3), (border:1.3), (rectangle background:1.2), 2girls, multiple girls, 2boys, multiple boys",
+  "proporcao": {
+    "positivo": "long legs, proportional body",
+    "negativo": "(long torso:1.3), elongated torso, long body, long neck, short legs"
+  },
+  "modelo_padrao": "animagine-xl-4.0-opt.safetensors",
+  "lora_padrao": "pixel-art-xl.safetensors",
+  "fundo_padrao": "birefnet.safetensors",
+  "tags_de_corte": [
+    "full body",
+    "fullbody",
+    "full-body",
+    "upper body",
+    "lower body",
+    "cowboy shot",
+    "portrait",
+    "close-up",
+    "closeup",
+    "head and shoulders",
+    "wide shot",
+    "standing up",
+    "standing"
+  ],
+  "focos": {
+    "automático (pelo enquadramento)": "",
+    "corpo todo": "(full body:1.3)",
+    "rosto": "(face focus:1.3), (close-up:1.2), portrait",
+    "outro (descrever)": null
+  },
+  "gestos_maos": {
+    "nenhum": "",
+    "apontando": "pointing, index finger raised",
+    "braços cruzados": "crossed arms",
+    "continência": "salute, hand on forehead",
+    "coração com as mãos": "heart hands",
+    "dedo nos lábios (shh)": "finger to mouth, shushing",
+    "joinha": "thumbs up",
+    "mandando beijo": "blowing kiss, hand to mouth, one eye closed",
+    "mão no peito": "hand on own chest",
+    "mão no queixo": "hand on own chin, thinking",
+    "mãos atrás das costas": "arms behind back",
+    "mãos na cintura": "hands on hips",
+    "mãos no rosto": "hands on own cheeks",
+    "sinal de paz": "v, peace sign, hand up",
+    "tchauzinho": "waving, hand up, open hand"
+  },
+  "poses_corpo": {
+    "da ficha (sem mudar)": {
+      "tags": "",
+      "corte": "",
+      "negativo": ""
+    },
+    "acenando": {
+      "tags": "standing, waving, arm up, open hand, smile",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying"
+    },
+    "agachada (joelhos dobrados)": {
+      "tags": "(crouching:1.2), bent knees, leaning forward slightly",
+      "corte": "(full body:1.2)",
+      "negativo": "standing"
+    },
+    "ajoelhada": {
+      "tags": "(kneeling:1.2), on knees, sitting on heels",
+      "corte": "(full body:1.2)",
+      "negativo": "standing"
+    },
+    "amarrando o sapato": {
+      "tags": "(squatting:1.2), tying shoelaces, looking down, hands on shoe",
+      "corte": "(full body:1.2)",
+      "negativo": "standing"
+    },
+    "andando": {
+      "tags": "(walking:1.2), mid-stride, arms swinging",
+      "corte": "(full body:1.2)",
+      "negativo": ""
+    },
+    "apoiada no balcão": {
+      "tags": "standing, leaning on counter, elbows on counter",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying"
+    },
+    "apontando para a câmera": {
+      "tags": "standing, pointing at viewer, foreshortening, leaning forward",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying"
+    },
+    "bebendo (copo ou xícara)": {
+      "tags": "standing, drinking, holding cup, cup to mouth",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying"
+    },
+    "braços cruzados": {
+      "tags": "standing, crossed arms, confident, weight on one leg",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying"
+    },
+    "carregando caixa": {
+      "tags": "standing, carrying box, holding box with both hands, cardboard box",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying"
+    },
+    "chutando": {
+      "tags": "(kicking:1.2), high kick, leg up, dynamic pose, motion lines",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying"
+    },
+    "comendo ou bebendo (objeto)": {
+      "tags": "(eating {objeto}:1.2), {objeto}, holding {objeto}",
+      "corte": "(full body:1.2)",
+      "negativo": ""
+    },
+    "correndo": {
+      "tags": "(running:1.2), motion lines, leaning forward",
+      "corte": "(full body:1.2)",
+      "negativo": ""
+    },
+    "cozinhando": {
+      "tags": "standing, cooking, holding ladle, apron, pot",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying"
+    },
+    "dançando": {
+      "tags": "(dancing:1.2), dynamic pose, arms up, one leg raised",
+      "corte": "(full body:1.2)",
+      "negativo": ""
+    },
+    "de cócoras": {
+      "tags": "(squatting:1.2), full squat, feet flat on floor, knees apart, hands on knees",
+      "corte": "(full body:1.2)",
+      "negativo": "standing"
+    },
+    "de lado (deitada)": {
+      "tags": "(lying:1.2), on side, head on hand, hip up",
+      "corte": "(full body:1.2)",
+      "negativo": "standing, sitting"
+    },
+    "deitada de bruços": {
+      "tags": "(lying:1.2), on stomach, legs up, feet up, chin on hands",
+      "corte": "(full body:1.2)",
+      "negativo": "standing, sitting"
+    },
+    "deitada de costas": {
+      "tags": "(lying:1.2), on back, arms above head",
+      "corte": "(full body:1.2)",
+      "negativo": "standing, sitting"
+    },
+    "deitada na cama": {
+      "tags": "(lying:1.2), on bed, on back, bed sheet, arms above head, bed",
+      "corte": "(full body:1.2)",
+      "negativo": "standing, sitting",
+      "fundo_sujo": true
+    },
+    "deitada no sofá": {
+      "tags": "(lying:1.2), on couch, on side, head on armrest, relaxed",
+      "corte": "(full body:1.2)",
+      "negativo": "standing",
+      "fundo_sujo": true
+    },
+    "dormindo": {
+      "tags": "(sleeping:1.2), lying, on side, eyes closed, hugging pillow, pillow",
+      "corte": "(full body:1.2)",
+      "negativo": "standing, sitting"
+    },
+    "em pé": {
+      "tags": "standing",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, squatting, kneeling, lying"
+    },
+    "encostada na parede": {
+      "tags": "leaning back, against wall, one knee up, hands behind back",
+      "corte": "(full body:1.2)",
+      "negativo": ""
+    },
+    "escrevendo na mesa": {
+      "tags": "(sitting:1.1), at desk, writing, holding pencil, notebook, looking down",
+      "corte": "(full body:1.2)",
+      "negativo": "standing"
+    },
+    "espreguiçando": {
+      "tags": "(stretching:1.2), arms up, arms above head, one eye closed",
+      "corte": "(full body:1.2)",
+      "negativo": ""
+    },
+    "falando ao telefone": {
+      "tags": "standing, talking on phone, holding phone, phone to ear",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying"
+    },
+    "guarda-chuva": {
+      "tags": "standing, holding umbrella, umbrella over shoulder, looking up",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying"
+    },
+    "inclinada para frente": {
+      "tags": "(leaning forward:1.2), hands on knees, bent over",
+      "corte": "(full body:1.2)",
+      "negativo": "standing"
+    },
+    "inclinada sobre a mesa": {
+      "tags": "(bent over:1.2), leaning on table, elbows on table, table",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying",
+      "fundo_sujo": true
+    },
+    "jogando videogame": {
+      "tags": "(sitting:1.2), on floor, holding game controller, playing video games, concentrating",
+      "corte": "(full body:1.2)",
+      "negativo": "standing"
+    },
+    "lendo (sentada)": {
+      "tags": "(sitting:1.2), reading, holding book, open book, looking down, book",
+      "corte": "(full body:1.2)",
+      "negativo": "standing"
+    },
+    "manipulando objeto": {
+      "tags": "(holding {objeto}:1.2), looking at {objeto}, examining",
+      "corte": "(full body:1.2)",
+      "negativo": ""
+    },
+    "mãos juntas (rezando)": {
+      "tags": "standing, own hands together, praying, eyes closed, head down",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying"
+    },
+    "mexendo no celular": {
+      "tags": "standing, holding phone, looking at phone, using phone",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying"
+    },
+    "olhando para trás": {
+      "tags": "from behind, looking back, looking over shoulder, back",
+      "corte": "(full body:1.2)",
+      "negativo": ""
+    },
+    "olhando pela janela": {
+      "tags": "standing, looking out window, window, from side, hand on window",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying",
+      "fundo_sujo": true
+    },
+    "pensando (mão no queixo)": {
+      "tags": "standing, hand on own chin, thinking, looking up, head tilt",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying"
+    },
+    "pin-up clássica": {
+      "tags": "pin-up, standing, hand on hip, one leg bent, knee up, looking back, wink, seductive smile",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying"
+    },
+    "pose de herói": {
+      "tags": "standing, hands on hips, legs apart, chin up, confident, heroic pose",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying"
+    },
+    "pose de idol": {
+      "tags": "standing, idol pose, v, one eye closed, leaning forward, one leg up, smile",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying"
+    },
+    "pose de luta": {
+      "tags": "fighting stance, fists up, legs apart, knees bent, determined",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying"
+    },
+    "pulando": {
+      "tags": "(jumping:1.2), midair, legs bent, arms up",
+      "corte": "(full body:1.2)",
+      "negativo": ""
+    },
+    "puxando a meia": {
+      "tags": "standing, adjusting thighhighs, pulling thighhighs, one leg raised, leaning forward, thighhighs",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying"
+    },
+    "segurando a alça (metrô)": {
+      "tags": "standing, holding handrail, arm up, swaying, looking to the side",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying"
+    },
+    "segurando objeto (duas mãos)": {
+      "tags": "(holding {objeto} with both hands:1.2), {objeto}, presenting",
+      "corte": "(full body:1.2)",
+      "negativo": ""
+    },
+    "sentada de pernas cruzadas": {
+      "tags": "(sitting:1.2), on floor, indian style, crossed legs",
+      "corte": "(full body:1.2)",
+      "negativo": "standing"
+    },
+    "sentada na beira da cama": {
+      "tags": "(sitting:1.2), on bed, edge of bed, crossed legs, leaning back, hands behind, bed",
+      "corte": "(full body:1.2)",
+      "negativo": "standing",
+      "fundo_sujo": true
+    },
+    "sentada na cadeira": {
+      "tags": "(sitting:1.2), on chair, crossed legs, chair",
+      "corte": "(full body:1.2)",
+      "negativo": "standing"
+    },
+    "sentada no banco": {
+      "tags": "(sitting:1.2), on bench, hands on lap, legs together",
+      "corte": "(full body:1.2)",
+      "negativo": "standing"
+    },
+    "sentada no chão": {
+      "tags": "(sitting:1.2), on floor, knees up, hugging own legs",
+      "corte": "(full body:1.2)",
+      "negativo": "standing"
+    },
+    "sentada no chão abraçando os joelhos": {
+      "tags": "(sitting:1.1), on floor, hugging own legs, knees to chest, head on knees",
+      "corte": "(full body:1.2)",
+      "negativo": "standing"
+    },
+    "tirando foto (câmera)": {
+      "tags": "standing, holding camera, taking picture, camera to face",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting, lying"
+    },
+    "usando objeto": {
+      "tags": "(using {objeto}:1.2), {objeto}, concentrating",
+      "corte": "(full body:1.2)",
+      "negativo": ""
+    },
+    "yoga (alongamento)": {
+      "tags": "(yoga:1.2), stretching, standing on one leg, arms up, balance",
+      "corte": "(full body:1.2)",
+      "negativo": "sitting"
+    }
+  },
+  "tags_de_postura": [
+    "standing",
+    "standing up",
+    "contrapposto",
+    "straight-on"
+  ],
+  "expressoes": {
+    "da ficha (sem mudar)": "",
+    "apaixonada(o)": "lovestruck, blush, smile, half-closed eyes",
+    "assustada(o)": "scared, wide-eyed, open mouth, sweat",
+    "cansada(o)": "tired, half-closed eyes, sigh",
+    "chorando": "crying, tears, sad",
+    "confusa(o)": "confused, head tilt, raised eyebrow",
+    "convencida(o)": "smug, smirk, half-closed eyes",
+    "determinada(o)": "determined, serious, furrowed brow, closed mouth",
+    "envergonhada(o)": "embarrassed, blush, nervous smile",
+    "excitada(o)": "aroused, blush, half-closed eyes, parted lips, heavy breathing",
+    "fazendo bico": "pout, puffed cheeks, looking away",
+    "feliz": "happy, smile, open mouth",
+    "irritada(o)": "angry, furrowed brow, frown, clenched teeth",
+    "nervosa(o)": "nervous, sweatdrop, wavy mouth",
+    "neutra": "expressionless, closed mouth",
+    "pensativa(o)": "thinking, looking up, closed mouth",
+    "piscando": "one eye closed, wink, smile",
+    "rindo": "laughing, open mouth, closed eyes",
+    "sedutora(o)": "seductive smile, half-closed eyes, blush",
+    "sonolenta(o)": "sleepy, half-closed eyes, yawning",
+    "sorrindo": "smile, closed mouth",
+    "surpresa(o)": "surprised, wide-eyed, open mouth",
+    "tímida(o)": "shy, blush, looking down, closed mouth",
+    "triste": "sad, frown, downturned mouth"
+  },
+  "fundos": {
+    "automático (pela roupa)": {
+      "auto": true,
+      "tags": "",
+      "negativo": ""
+    },
+    "branco": {
+      "tags": "(white background:1.1), simple background, plain background",
+      "negativo": "(shadow:1.2), drop shadow, cast shadow, floor, ground, gradient background, scenery, white outline, sticker"
+    },
+    "cinza (roupa ou cabelo brancos)": {
+      "tags": "(grey background:1.1), simple background, plain background, solid grey background",
+      "negativo": "(shadow:1.2), drop shadow, cast shadow, floor, ground, gradient background, scenery, white outline, sticker, grey theme"
+    },
+    "verde chroma": {
+      "tags": "(green background:1.1), (chroma key green:1.1), simple background, solid green background",
+      "negativo": "(shadow:1.2), drop shadow, cast shadow, floor, ground, gradient background, scenery, white outline, sticker, green clothes, green hair, green theme"
+    },
+    "azul chroma": {
+      "tags": "(blue background:1.1), (chroma key blue:1.1), simple background, solid blue background",
+      "negativo": "(shadow:1.2), drop shadow, cast shadow, floor, ground, gradient background, scenery, white outline, sticker, blue clothes, blue hair, blue theme"
+    },
+    "magenta": {
+      "tags": "(magenta background:1.1), simple background, solid magenta background",
+      "negativo": "(shadow:1.2), drop shadow, cast shadow, floor, ground, gradient background, scenery, white outline, sticker, pink clothes, pink hair, magenta theme"
+    }
+  },
+  "fundo_auto": {
+    "regras": [
+      {
+        "termos": [
+          "white",
+          "silver",
+          "platinum",
+          "blonde",
+          "pale",
+          "light",
+          "cream",
+          "beige",
+          "ivory",
+          "pastel"
+        ],
+        "fundo": "cinza (roupa ou cabelo brancos)"
+      },
+      {
+        "termos": [
+          "grey",
+          "gray"
+        ],
+        "fundo": "verde chroma"
+      }
+    ],
+    "padrao": "branco"
+  },
+  "resolucoes": {
+    "normal": {
+      "escala": 1.0,
+      "busto": 96,
+      "forca_lora": 1.0,
+      "grade": 0,
+      "_sobre": "832×1216 → ~100×150 px (corpo inteiro), busto 96×96"
+    },
+    "alta": {
+      "escala": 1.25,
+      "busto": 112,
+      "forca_lora": 1.0,
+      "grade": 0,
+      "_sobre": "1024×1536 → ~128×190 px, busto 112×112; um pouco mais lento; gera no tamanho nativo do SDXL e amplia num segundo passe (hires fix): gerar direto em 1024×1536 duplicava membros e torsos",
+      "segundo_passe": 0.4
+    },
+    "fina": {
+      "escala": 1.25,
+      "busto": 128,
+      "forca_lora": 0.7,
+      "grade": 6,
+      "_sobre": "1024×1536 com a LoRA de pixel art mais fraca e grade de 6 px → ~170×250 px, busto 128×128; mais detalhe, traço um pouco menos 'pixel art'; gera no tamanho nativo do SDXL e amplia num segundo passe (hires fix): gerar direto em 1024×1536 duplicava membros e torsos",
+      "segundo_passe": 0.4
+    }
+  },
+  "angulos": {
+    "automático (pelo enquadramento)": "",
+    "de baixo (contra-plongée)": "(from below:1.2), low angle, looking down at viewer",
+    "de cima (plongée)": "(from above:1.2), high angle, looking up at viewer",
+    "de cima e de trás": "from above, from behind, looking back",
+    "de costas": "from behind, back view",
+    "de frente": "from front, straight-on, facing viewer",
+    "de lado e de baixo": "from side, from below",
+    "de perfil": "from side, profile, side view",
+    "inclinado (dutch angle)": "(dutch angle:1.3), tilted frame",
+    "na altura dos olhos": "eye level, straight-on",
+    "olho de peixe": "(fisheye:1.4), (foreshortening:1.2), perspective, wide-angle lens, close to viewer",
+    "perspectiva exagerada": "dynamic angle, foreshortening, perspective",
+    "plano geral (de longe)": "wide shot, very wide shot, far away",
+    "por cima do ombro": "from behind, looking back, looking over shoulder",
+    "pov (olhar de quem vê)": "pov, close to viewer, foreshortening",
+    "rente ao chão": "(from below:1.3), worm's eye view, ground level",
+    "três quartos": "three-quarter view, body turned slightly, looking at viewer",
+    "vista aérea": "(from directly above:1.3), bird's eye view"
+  },
+  "lentes": {
+    "padrão": "",
+    "grande angular": "wide-angle lens",
+    "teleobjetiva": "telephoto lens, compressed perspective",
+    "retrato 85 mm": "85mm lens, shallow depth of field",
+    "macro (bem de perto)": "macro lens, extreme close-up",
+    "olho de peixe": "fisheye lens, distorted perspective"
+  },
+  "cameras": {
+    "padrão": "",
+    "celular": "smartphone photo, phone camera",
+    "câmera profissional": "dslr photo, sharp focus, professional photography",
+    "polaroid": "polaroid photo, instant camera",
+    "câmera de segurança": "security camera footage, low quality"
+  },
+  "filtros": {
+    "nenhum": "",
+    "vintage": "vintage photo, faded colors",
+    "preto e branco": "monochrome, greyscale",
+    "sépia": "sepia",
+    "cinematográfico": "cinematic lighting, film still, depth of field",
+    "luz suave": "soft lighting, soft focus",
+    "alto contraste": "high contrast, dramatic lighting"
+  },
+  "tons": {
+    "natural": "",
+    "quente (pôr do sol)": "warm colors, golden hour",
+    "frio": "cool colors, blue tones",
+    "vívido": "vibrant colors, saturated",
+    "pastel": "pastel colors, muted colors"
+  },
+  "tags_de_angulo": [
+    "from front",
+    "from side",
+    "from above",
+    "from below",
+    "from behind",
+    "straight-on",
+    "facing viewer"
+  ],
+  "grupos": {
+    "1 personagem (solo)": 1,
+    "2 personagens": 2,
+    "3 personagens": 3
+  },
+  "tamanho_grupo": {
+    "2": [
+      1024,
+      1024
+    ],
+    "3": [
+      1216,
+      832
+    ]
+  },
+  "negativo_solo": "(2girls:1.4), (multiple girls:1.4), (clone:1.3), (multiple views:1.4), (character sheet:1.3), reference sheet, turnaround, model sheet, pose sheet, 3girls, 3boys, multiple boys, twins, duplicate",
+  "corpo": {
+    "pernas": {
+      "menos": [
+        "short legs",
+        "(short legs:1.2), stubby legs"
+      ],
+      "mais": [
+        "long legs",
+        "(long legs:1.15), very long legs"
+      ]
+    },
+    "coxas": {
+      "menos": [
+        "thin thighs",
+        "skinny legs, thigh gap"
+      ],
+      "mais": [
+        "thick thighs",
+        "(thick thighs:1.2), huge thighs"
+      ]
+    },
+    "bunda": {
+      "menos": [
+        "small ass",
+        "flat ass"
+      ],
+      "mais": [
+        "large ass",
+        "(huge ass:1.15), wide hips"
+      ]
+    },
+    "seios": {
+      "menos": [
+        "small breasts",
+        "flat chest"
+      ],
+      "mais": [
+        "large breasts",
+        "huge breasts"
+      ]
+    },
+    "gordura": {
+      "menos": [
+        "slender",
+        "skinny, thin"
+      ],
+      "mais": [
+        "plump, soft body",
+        "chubby, fat, belly"
+      ]
+    },
+    "musculos": {
+      "menos": [
+        "soft body",
+        "frail, no muscles"
+      ],
+      "mais": [
+        "toned, abs",
+        "muscular, (abs:1.2), biceps"
+      ]
+    }
+  },
+  "formato_pose": {
+    "baixa": {
+      "termos": [
+        "squatting",
+        "crouching",
+        "kneeling",
+        "sitting",
+        "all fours",
+        "bent over",
+        "bending over"
+      ],
+      "tamanho": [
+        1024,
+        1024
+      ]
+    },
+    "deitada": {
+      "termos": [
+        "lying",
+        "sleeping",
+        "bathing"
+      ],
+      "tamanho": [
+        1216,
+        832
+      ]
+    }
+  },
+  "acoes": {
+    "nenhuma": {
+      "tags": ""
+    },
+    "a dois: abraçados": {
+      "tags": "hug, embracing, arms around another, cheek-to-cheek, smile",
+      "parceiro": true,
+      "libera": [
+        "multiple people"
+      ]
+    },
+    "a dois: beijando": {
+      "tags": "kiss, eyes closed, hand on another's cheek",
+      "parceiro": true,
+      "libera": [
+        "multiple people"
+      ]
+    },
+    "a dois: briga de travesseiro": {
+      "tags": "pillow fight, holding pillow, laughing, motion lines",
+      "parceiro": true,
+      "libera": [
+        "multiple people"
+      ]
+    },
+    "a dois: brindando": {
+      "tags": "toast (gesture), holding cup, raised glass, smile",
+      "parceiro": true,
+      "libera": [
+        "multiple people"
+      ],
+      "regioes": true,
+      "negativo": "(3boys:1.2), (3girls:1.2), extra person, crowd"
+    },
+    "a dois: carregando no colo (princesa)": {
+      "tags": "princess carry, carrying person, arms around neck",
+      "parceiro": true,
+      "libera": [
+        "multiple people"
+      ]
+    },
+    "a dois: cochichando no ouvido": {
+      "tags": "whispering, leaning close, hand to own mouth, ear",
+      "parceiro": true,
+      "libera": [
+        "multiple people"
+      ]
+    },
+    "a dois: conversando": {
+      "tags": "conversation, talking, facing another, eye contact, smile",
+      "parceiro": true,
+      "libera": [
+        "multiple people"
+      ],
+      "regioes": true,
+      "negativo": "(3boys:1.2), (3girls:1.2), extra person, crowd"
+    },
+    "a dois: costas com costas": {
+      "tags": "back-to-back, standing, crossed arms",
+      "parceiro": true,
+      "libera": [
+        "multiple people"
+      ],
+      "regioes": true,
+      "negativo": "(3boys:1.2), (3girls:1.2), extra person, crowd"
+    },
+    "a dois: dançando juntos": {
+      "tags": "dancing, ballroom dance, holding hands, hand on another's waist",
+      "parceiro": true,
+      "libera": [
+        "multiple people"
+      ]
+    },
+    "a dois: dando comida na boca": {
+      "tags": "feeding, holding food, chopsticks, open mouth",
+      "parceiro": true,
+      "libera": [
+        "multiple people"
+      ]
+    },
+    "a dois: de mãos dadas": {
+      "tags": "holding hands, walking, side-by-side",
+      "parceiro": true,
+      "libera": [
+        "multiple people"
+      ],
+      "regioes": true,
+      "negativo": "(3boys:1.2), (3girls:1.2), extra person, crowd"
+    },
+    "a dois: dividindo o guarda-chuva": {
+      "tags": "sharing umbrella, umbrella, side-by-side, rain",
+      "parceiro": true,
+      "libera": [
+        "multiple people"
+      ],
+      "regioes": true,
+      "negativo": "(3boys:1.2), (3girls:1.2), extra person, crowd"
+    },
+    "a dois: entregando um presente": {
+      "tags": "giving gift, holding gift, gift box, smile",
+      "parceiro": true,
+      "libera": [
+        "multiple people"
+      ]
+    },
+    "a dois: estudando juntos": {
+      "tags": "studying, desk, notebook, pencil, sitting, side-by-side",
+      "parceiro": true,
+      "libera": [
+        "multiple people"
+      ],
+      "regioes": true,
+      "negativo": "(3boys:1.2), (3girls:1.2), extra person, crowd"
+    },
+    "a dois: high five": {
+      "tags": "high five, smile, raised hand",
+      "parceiro": true,
+      "libera": [
+        "multiple people"
+      ]
+    },
+    "a dois: jogando videogame": {
+      "tags": "playing video games, holding game controller, sitting, side-by-side, couch",
+      "parceiro": true,
+      "libera": [
+        "multiple people"
+      ],
+      "regioes": true,
+      "negativo": "(3boys:1.2), (3girls:1.2), extra person, crowd"
+    },
+    "a dois: lendo juntos": {
+      "tags": "reading, sharing book, book, sitting, side-by-side",
+      "parceiro": true,
+      "libera": [
+        "multiple people"
+      ],
+      "regioes": true,
+      "negativo": "(3boys:1.2), (3girls:1.2), extra person, crowd"
+    },
+    "a dois: selfie juntos": {
+      "tags": "selfie, cheek-to-cheek, holding phone, v, smile",
+      "parceiro": true,
+      "libera": [
+        "multiple people"
+      ]
+    },
+    "a dois: sentados lado a lado": {
+      "tags": "sitting, side-by-side, bench",
+      "parceiro": true,
+      "libera": [
+        "multiple people"
+      ],
+      "regioes": true,
+      "negativo": "(3boys:1.2), (3girls:1.2), extra person, crowd"
+    }
+  },
+  "papeis": {},
+  "cenarios": {
+    "nenhum (fundo liso, recorta)": {
+      "tags": "",
+      "negativo": ""
+    },
+    "academia (musculação)": {
+      "tags": "indoors, gym, exercise machine, dumbbell, mirror, rubber floor",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "balada (nightclub)": {
+      "tags": "indoors, nightclub, dance floor, neon lights, disco ball, dim lighting, night",
+      "negativo": "simple background, plain background, white background, grey background, blank background"
+    },
+    "banheiro": {
+      "tags": "indoors, bathroom, tiles, sink, mirror, towel",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "bar": {
+      "tags": "indoors, bar (place), bar counter, bottle, bar stool, dim lighting",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "biblioteca (livros)": {
+      "tags": "indoors, library, bookshelf, book, wooden table, window",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "cafeteria": {
+      "tags": "indoors, cafe, table, coffee cup, window, potted plant",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "carro (por dentro)": {
+      "tags": "car interior, car seat, seatbelt, window, steering wheel",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "cinema": {
+      "tags": "indoors, movie theater, theater seats, dark, screen",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "cozinha": {
+      "tags": "indoors, kitchen, refrigerator, kitchen counter, stove, window",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "elevador": {
+      "tags": "indoors, elevator, elevator doors, metal walls",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "enfermaria": {
+      "tags": "indoors, infirmary, bed, curtains, white walls",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "escritório (empresa)": {
+      "tags": "indoors, office, desk, computer, office chair, window, cityscape",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "estação de trem": {
+      "tags": "outdoors, train station, platform, railroad tracks, sign",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "festival de verão (matsuri)": {
+      "tags": "outdoors, summer festival, food stand, paper lantern, night",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "floresta": {
+      "tags": "outdoors, forest, tree, nature, sunlight, grass",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "fonte termal (onsen)": {
+      "tags": "outdoors, onsen, hot spring, steam, rock, water, night sky",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "hospital (quarto)": {
+      "tags": "indoors, hospital, hospital bed, curtains, window",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "karaokê": {
+      "tags": "indoors, karaoke, microphone, couch, screen, colorful lights",
+      "negativo": "simple background, plain background, white background, grey background, blank background"
+    },
+    "loja de conveniência": {
+      "tags": "indoors, convenience store, shelf, product display, fluorescent light",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "metrô (vagão)": {
+      "tags": "indoors, train interior, subway, seat, handrail, window, poster (object)",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "ônibus (por dentro)": {
+      "tags": "indoors, bus interior, seat, handrail, window",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "parque": {
+      "tags": "outdoors, park, tree, grass, bench, path, blue sky",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "piscina": {
+      "tags": "outdoors, pool, poolside, water, blue sky, pool ladder",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "praia": {
+      "tags": "outdoors, beach, ocean, sand, blue sky, horizon",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "quarto": {
+      "tags": "indoors, bedroom, bed, pillow, window, curtains, desk",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "quarto (noite)": {
+      "tags": "indoors, bedroom, bed, night, dim lighting, lamp, window, moonlight",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "quarto de hotel": {
+      "tags": "indoors, hotel room, bed, lamp, curtains, carpet",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "restaurante": {
+      "tags": "indoors, restaurant, table, chair, plate, wine glass, warm lighting",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "rua (dia)": {
+      "tags": "outdoors, street, city, building, road, crosswalk, day, blue sky",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "rua (noite)": {
+      "tags": "outdoors, street, city, night, warm yellow street lamp, old brick building, dim light",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "sacada (varanda)": {
+      "tags": "outdoors, balcony, railing, cityscape, sky",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "sala de estar": {
+      "tags": "indoors, living room, couch, television, coffee table, window, carpet",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "sala de trabalho (home office)": {
+      "tags": "indoors, study (room), desk, computer, monitor, bookshelf, lamp",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "santuário japonês": {
+      "tags": "outdoors, shrine, torii, stone lantern, tree",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "shopping": {
+      "tags": "indoors, shopping mall, storefront, escalator, tiles",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "universidade (campus)": {
+      "tags": "outdoors, university, campus, building, tree, path",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    },
+    "vestiário": {
+      "tags": "indoors, locker room, locker, bench",
+      "negativo": "simple background, plain background, white background, grey background, blank background, (neon lights:1.3), (oversaturated:1.3), garish colors, glowing edges"
+    }
+  },
+  "cenario_libera": [
+    "scenery",
+    "shadow",
+    "gradient background"
+  ],
+  "loras_auto": {
+    "krea2": {
+      "corpo_bunda": {
+        "arquivo": "ass_v2_krea2_loraholic.safetensors",
+        "min": -2,
+        "max": 6
+      },
+      "corpo_seios": {
+        "arquivo": "breast_size_v2_krea2_loraholic.safetensors",
+        "min": -2,
+        "max": 5
+      }
+    }
+  },
+  "tags_de_maos": [
+    "hands on knees",
+    "hands behind",
+    "chin on hands",
+    "own hands together",
+    "hands behind head",
+    "hand on own ass",
+    "hands on hips",
+    "hand on hip",
+    "hands on own thighs",
+    "hand in own hair",
+    "arms behind back",
+    "hands in hair",
+    "hands on lap",
+    "crossed arms",
+    "hand on own chin"
+  ],
+  "corte_angulo": {
+    "olho de peixe": "cowboy shot",
+    "vista aérea": "cowboy shot",
+    "rente ao chão": "cowboy shot"
+  },
+  "tira_com_angulo": [
+    "candid",
+    "unaware",
+    "absorbed in activity",
+    "from side",
+    "full body"
+  ],
+  "tags_de_negativo": [
+    "disembodied",
+    "bad anatomy",
+    "extra limbs",
+    "extra arms",
+    "extra fingers",
+    "deformed",
+    "lowres",
+    "worst quality",
+    "bad hands",
+    "floating penis"
+  ],
+  "exposicoes": {
+    "nada (a roupa cobre)": {}
+  },
+  "roupas_intimas": {
+    "automática (pelo nível)": "",
+    "biquíni tomara que caia (bandeau)": "bandeau bikini top, bikini bottom",
+    "maiô": "one-piece swimsuit",
+    "maiô cavado (highleg)": "highleg swimsuit, one-piece swimsuit",
+    "sunga": "swim briefs",
+    "custom (escrever)": ""
+  }
+}

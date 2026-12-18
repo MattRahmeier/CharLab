@@ -1,0 +1,117 @@
+{
+  "1": {
+    "class_type": "CharLabPersonagem",
+    "inputs": {
+      "nome": "garconete",
+      "aparencia": "1girl, solo, adult woman, black hair, shoulder-length hair, long bob, hair over one eye, red eyes, expressionless, red nails",
+      "roupa": "white collared shirt, black vest, black necktie, black miniskirt, black pantyhose, black high heels",
+      "nivel_roupa": 4,
+      "biblioteca": "nenhum (personagem livre)",
+      "expressao": "da ficha (sem mudar)",
+      "foco": "automático (pelo enquadramento)",
+      "foco_outro": "",
+      "gesto_maos": "nenhum",
+      "tipo": "sprite (pixel art)",
+      "cenario": "nenhum (fundo liso, recorta)",
+      "companheiro_1": "nenhum",
+      "companheiro_2": "nenhum",
+      "avancado": false,
+      "fundo": "automático (pela roupa)",
+      "resolucao": "normal",
+      "roupa_intima": "",
+      "intima_tipo": "automática (pelo nível)",
+      "pose_corpo": "da ficha (sem mudar)",
+      "objeto": "",
+      "grupo": "1 personagem (solo)",
+      "outros": "",
+      "angulo": "automático (pelo enquadramento)",
+      "corpo": false,
+      "corpo_pernas": 0.0,
+      "corpo_coxas": 0.0,
+      "corpo_bunda": 0.0,
+      "corpo_seios": 0.0,
+      "corpo_gordura": 0.0,
+      "corpo_musculos": 0.0,
+      "acao": "nenhuma",
+      "parceiro": "",
+      "ver_roupa": true,
+      "ver_pose": true,
+      "ver_cena": true,
+      "ver_estilo": true,
+      "ver_modelos": false,
+      "pose": "holding tray, (empty tray:1.3), round silver serving tray, other hand on hip",
+      "negativo": "drink, glass, bottle, items on tray, gloves",
+      "enquadramento": "corpo inteiro",
+      "estilo": "Retrô PC-98",
+      "paleta": "icarusavery-256.hex",
+      "largura": 0,
+      "altura": 0,
+      "ocupar": 0.92,
+      "grade": 0,
+      "cores_max": 0,
+      "contorno": true,
+      "modelo": "animagine-xl-4.0-opt.safetensors",
+      "lora": "pixel-art-xl.safetensors",
+      "forca_lora": 1.0,
+      "lora_extra": "automática",
+      "forca_lora_extra": 0.6,
+      "detalhes": 0.0
+    }
+  },
+  "2": {
+    "class_type": "CharLabCarregarSprite",
+    "inputs": {
+      "image": "charlab_exemplo.png",
+      "area_arquivo": ""
+    }
+  },
+  "3": {
+    "class_type": "CharLabInpaint",
+    "inputs": {
+      "novo": "(classic maid outfit:1.3), black maid dress, long sleeves, (white frilled apron:1.2), white collar, white thighhighs, black mary janes",
+      "evitar": "vest, necktie, collared shirt, pantyhose",
+      "forca": 0.9,
+      "crescer": 1,
+      "seed": 31000,
+      "variacoes": 2,
+      "modelo_fundo": "birefnet.safetensors",
+      "ampliar_previa": 4,
+      "personagem": [
+        "1",
+        0
+      ],
+      "sprite": [
+        "2",
+        0
+      ],
+      "alfa": [
+        "2",
+        1
+      ],
+      "area_pintada": [
+        "2",
+        2
+      ]
+    }
+  },
+  "4": {
+    "class_type": "CharLabSalvar",
+    "inputs": {
+      "nome": "",
+      "ampliado": 4,
+      "recortar": false,
+      "sprite": [
+        "3",
+        0
+      ],
+      "alfa": [
+        "3",
+        1
+      ],
+      "personagem": [
+        "1",
+        0
+      ]
+    }
+  }
+}

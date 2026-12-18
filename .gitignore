@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+biblioteca/
+mockup/fotos/
+dist/
+*.apk
+mockup/sons/baixados/
+*.zip

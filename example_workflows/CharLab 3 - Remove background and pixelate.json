@@ -1,0 +1,423 @@
+{
+ "id": "fff06232-ea15-5891-a738-9384a6b01681",
+ "revision": 0,
+ "last_node_id": 7,
+ "last_link_id": 8,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    300,
+    360
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "charlab_exemplo.png",
+    "image"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "CharLabPersonagem",
+   "pos": [
+    0,
+    400
+   ],
+   "size": [
+    400,
+    620
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "personagem",
+     "type": "CHARLAB_PERSONAGEM",
+     "links": [
+      4,
+      7
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CharLabPersonagem"
+   },
+   "widgets_values": [
+    "sprite (pixel art)",
+    "",
+    "nenhum (personagem livre)",
+    "",
+    false,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    true,
+    "",
+    4,
+    "automática (pelo nível)",
+    "",
+    true,
+    "da ficha (sem mudar)",
+    "",
+    "nenhuma",
+    "",
+    "",
+    "nenhum",
+    "da ficha (sem mudar)",
+    true,
+    "corpo inteiro",
+    "automático (pelo enquadramento)",
+    "automático (pelo enquadramento)",
+    "",
+    "nenhum (fundo liso, recorta)",
+    "1 personagem (solo)",
+    "nenhum",
+    "nenhum",
+    "",
+    true,
+    "Retrô PC-98",
+    "icarusavery-256.hex",
+    "normal",
+    "automático (pela roupa)",
+    true,
+    0.0,
+    "",
+    false,
+    "animagine-xl-4.0-opt.safetensors",
+    "pixel-art-xl.safetensors",
+    1.0,
+    "automática",
+    0.6,
+    false,
+    0,
+    0,
+    0.92,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 3,
+   "type": "CharLabTirarFundo",
+   "pos": [
+    440,
+    0
+   ],
+   "size": [
+    300,
+    110
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "imagem",
+     "type": "IMAGE",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "imagem",
+     "type": "IMAGE",
+     "links": [
+      2
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "mascara",
+     "type": "MASK",
+     "links": [
+      3
+     ],
+     "slot_index": 1
+    },
+    {
+     "name": "previa",
+     "type": "IMAGE",
+     "links": [
+      8
+     ],
+     "slot_index": 2
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CharLabTirarFundo"
+   },
+   "widgets_values": [
+    "birefnet.safetensors",
+    true
+   ]
+  },
+  {
+   "id": 4,
+   "type": "CharLabPixelar",
+   "pos": [
+    780,
+    0
+   ],
+   "size": [
+    300,
+    130
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "imagem",
+     "type": "IMAGE",
+     "link": 2
+    },
+    {
+     "name": "personagem",
+     "type": "CHARLAB_PERSONAGEM",
+     "link": 4
+    },
+    {
+     "name": "mascara",
+     "type": "MASK",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "sprite",
+     "type": "IMAGE",
+     "links": [
+      5
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "alfa",
+     "type": "MASK",
+     "links": [
+      6
+     ],
+     "slot_index": 1
+    },
+    {
+     "name": "previa",
+     "type": "IMAGE",
+     "links": [],
+     "slot_index": 2
+    },
+    {
+     "name": "medidas",
+     "type": "STRING",
+     "links": [],
+     "slot_index": 3
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CharLabPixelar"
+   },
+   "widgets_values": [
+    4
+   ]
+  },
+  {
+   "id": 5,
+   "type": "CharLabSalvar",
+   "pos": [
+    1120,
+    0
+   ],
+   "size": [
+    320,
+    330
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "sprite",
+     "type": "IMAGE",
+     "link": 5
+    },
+    {
+     "name": "alfa",
+     "type": "MASK",
+     "link": 6
+    },
+    {
+     "name": "personagem",
+     "type": "CHARLAB_PERSONAGEM",
+     "link": 7
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "CharLabSalvar"
+   },
+   "widgets_values": [
+    "",
+    4,
+    true
+   ]
+  },
+  {
+   "id": 6,
+   "type": "PreviewImage",
+   "pos": [
+    440,
+    200
+   ],
+   "size": [
+    320,
+    330
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 8
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 7,
+   "type": "Note",
+   "pos": [
+    0,
+    -200
+   ],
+   "size": [
+    700,
+    120
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "Load any image: CharLab removes the background and turns it into pixel art with the palette chosen in CharLab Character."
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   3,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   3,
+   0,
+   4,
+   0,
+   "IMAGE"
+  ],
+  [
+   3,
+   3,
+   1,
+   4,
+   2,
+   "MASK"
+  ],
+  [
+   4,
+   2,
+   0,
+   4,
+   1,
+   "CHARLAB_PERSONAGEM"
+  ],
+  [
+   5,
+   4,
+   0,
+   5,
+   0,
+   "IMAGE"
+  ],
+  [
+   6,
+   4,
+   1,
+   5,
+   1,
+   "MASK"
+  ],
+  [
+   7,
+   2,
+   0,
+   5,
+   2,
+   "CHARLAB_PERSONAGEM"
+  ],
+  [
+   8,
+   3,
+   2,
+   6,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.8,
+   "offset": [
+    60,
+    260
+   ]
+  }
+ },
+ "version": 0.4
+}

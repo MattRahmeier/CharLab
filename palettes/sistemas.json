@@ -1,0 +1,21 @@
+{
+  "_sobre": "Paletas de sistemas antigos. 'arquivo' = lista fixa de cores (.hex nesta pasta); 'bits' = profundidade de cor por canal (a cor é arredondada para o que o hardware mostra). 'cores' = limite típico de cores visíveis por sprite; o campo cores_max do CharLab Personagem pode mudar. Valores de referência, não emulação exata.",
+  "sistemas": {
+    "Game Boy (DMG, 4 tons de verde)": {"arquivo": "game-boy-dmg.hex", "cores": 4},
+    "Game Boy Pocket (4 cinzas)": {"arquivo": "game-boy-pocket.hex", "cores": 4},
+    "Game Boy (BGB)": {"arquivo": "game-boy-bgb.hex", "cores": 4},
+    "Game Boy Color (15 bits)": {"bits": 5, "cores": 4},
+    "NES (paleta NTSC)": {"arquivo": "nes-ntsc.hex", "cores": 4},
+    "Master System (6 bits, 64 cores)": {"bits": 2, "cores": 16},
+    "SNES (15 bits)": {"bits": 5, "cores": 16},
+    "Mega Drive / Genesis (9 bits, 512 cores)": {"bits": 3, "cores": 16},
+    "Game Boy Advance (15 bits)": {"bits": 5, "cores": 16},
+    "PC-98 (12 bits, 4096 cores)": {"bits": 4, "cores": 16},
+    "PlayStation (15 bits)": {"bits": 5, "cores": 256},
+    "Nintendo 64 (16 bits)": {"bits": 5, "cores": 256},
+    "Commodore 64": {"arquivo": "commodore-64.hex", "cores": 4},
+    "PICO-8": {"arquivo": "pico-8.hex", "cores": 16},
+    "CGA (modo 4)": {"arquivo": "cga-modo4.hex", "cores": 4},
+    "EGA (16 cores)": {"arquivo": "ega-16.hex", "cores": 16}
+  }
+}

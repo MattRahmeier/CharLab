@@ -1,0 +1,134 @@
+{
+  "1": {
+    "class_type": "CharLabPersonagem",
+    "inputs": {
+      "nome": "pela descricao",
+      "aparencia": "1girl, solo, adult woman, black hair, shoulder-length hair, long bob, hair over one eye, red eyes, expressionless, red nails",
+      "roupa": "white collared shirt, black vest, black necktie, black miniskirt, black pantyhose, black high heels",
+      "nivel_roupa": 4,
+      "biblioteca": "nenhum (personagem livre)",
+      "expressao": "da ficha (sem mudar)",
+      "foco": "automático (pelo enquadramento)",
+      "foco_outro": "",
+      "gesto_maos": "nenhum",
+      "tipo": "sprite (pixel art)",
+      "cenario": "nenhum (fundo liso, recorta)",
+      "companheiro_1": "nenhum",
+      "companheiro_2": "nenhum",
+      "avancado": false,
+      "fundo": "automático (pela roupa)",
+      "resolucao": "normal",
+      "roupa_intima": "",
+      "intima_tipo": "automática (pelo nível)",
+      "pose_corpo": "da ficha (sem mudar)",
+      "objeto": "",
+      "grupo": "1 personagem (solo)",
+      "outros": "",
+      "angulo": "automático (pelo enquadramento)",
+      "corpo": false,
+      "corpo_pernas": 0.0,
+      "corpo_coxas": 0.0,
+      "corpo_bunda": 0.0,
+      "corpo_seios": 0.0,
+      "corpo_gordura": 0.0,
+      "corpo_musculos": 0.0,
+      "acao": "nenhuma",
+      "parceiro": "",
+      "ver_roupa": true,
+      "ver_pose": true,
+      "ver_cena": true,
+      "ver_estilo": true,
+      "ver_modelos": false,
+      "pose": "",
+      "negativo": "",
+      "enquadramento": "corpo inteiro",
+      "estilo": "Retrô PC-98",
+      "paleta": "icarusavery-256.hex",
+      "largura": 0,
+      "altura": 0,
+      "ocupar": 0.92,
+      "grade": 0,
+      "cores_max": 0,
+      "contorno": true,
+      "modelo": "animagine-xl-4.0-opt.safetensors",
+      "lora": "pixel-art-xl.safetensors",
+      "forca_lora": 1.0,
+      "lora_extra": "automática",
+      "forca_lora_extra": 0.6,
+      "detalhes": 0.0
+    }
+  },
+  "2": {
+    "class_type": "CharLabDescrever",
+    "inputs": {
+      "descricao": "Mulher adulta de uns 30 anos, ruiva de cabelo curto e sardas, olhos verdes. Usa jaqueta de couro preta, camiseta branca, jeans rasgado e coturnos. Debochada e confiante.",
+      "seed": 1,
+      "personagem": [
+        "1",
+        0
+      ]
+    }
+  },
+  "3": {
+    "class_type": "CharLabGerar",
+    "inputs": {
+      "seed": 7300,
+      "variacoes": 2,
+      "extra_positivo": "",
+      "extra_negativo": "",
+      "personagem": [
+        "2",
+        0
+      ]
+    }
+  },
+  "4": {
+    "class_type": "CharLabTirarFundo",
+    "inputs": {
+      "modelo_fundo": "birefnet.safetensors",
+      "recorte_por_cor": true,
+      "imagem": [
+        "3",
+        0
+      ]
+    }
+  },
+  "5": {
+    "class_type": "CharLabPixelar",
+    "inputs": {
+      "ampliar_previa": 4,
+      "imagem": [
+        "4",
+        0
+      ],
+      "mascara": [
+        "4",
+        1
+      ],
+      "personagem": [
+        "3",
+        1
+      ]
+    }
+  },
+  "6": {
+    "class_type": "CharLabSalvar",
+    "inputs": {
+      "nome": "",
+      "ampliado": 4,
+      "recortar": true,
+      "sprite": [
+        "5",
+        0
+      ],
+      "alfa": [
+        "5",
+        1
+      ],
+      "personagem": [
+        "2",
+        0
+      ]
+    }
+  }
+}

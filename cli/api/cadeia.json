@@ -1,0 +1,158 @@
+{
+  "1": {
+    "class_type": "CharLabCorpo",
+    "inputs": {
+      "nome": "garconete",
+      "aparencia": "1girl, solo, adult woman, black hair, shoulder-length hair, long bob, hair over one eye, red eyes, expressionless, red nails",
+      "biblioteca": "nenhum (personagem livre)",
+      "corpo": false,
+      "corpo_pernas": 0.0,
+      "corpo_coxas": 0.0,
+      "corpo_bunda": 0.0,
+      "corpo_seios": 0.0,
+      "corpo_gordura": 0.0,
+      "corpo_musculos": 0.0
+    }
+  },
+  "2": {
+    "class_type": "CharLabRoupa",
+    "inputs": {
+      "roupa": "white collared shirt, black vest, black necktie, black miniskirt, black pantyhose, black high heels",
+      "nivel_roupa": 4,
+      "roupa_intima": "",
+      "intima_tipo": "automática (pelo nível)",
+      "personagem": [
+        "1",
+        0
+      ]
+    }
+  },
+  "3": {
+    "class_type": "CharLabPose",
+    "inputs": {
+      "expressao": "da ficha (sem mudar)",
+      "gesto_maos": "nenhum",
+      "cenario": "nenhum (fundo liso, recorta)",
+      "companheiro_1": "nenhum",
+      "companheiro_2": "nenhum",
+      "pose_corpo": "da ficha (sem mudar)",
+      "objeto": "",
+      "grupo": "1 personagem (solo)",
+      "outros": "",
+      "acao": "nenhuma",
+      "parceiro": "",
+      "pose": "holding tray, (empty tray:1.3), round silver serving tray, other hand on hip",
+      "personagem": [
+        "2",
+        0
+      ]
+    }
+  },
+  "4": {
+    "class_type": "CharLabCamera",
+    "inputs": {
+      "foco": "automático (pelo enquadramento)",
+      "foco_outro": "",
+      "angulo": "automático (pelo enquadramento)",
+      "enquadramento": "corpo inteiro",
+      "lente": "padrão",
+      "camera": "padrão",
+      "filtro": "nenhum",
+      "tom": "natural",
+      "personagem": [
+        "3",
+        0
+      ]
+    }
+  },
+  "5": {
+    "class_type": "CharLabEstilo",
+    "inputs": {
+      "tipo": "sprite (pixel art)",
+      "avancado": false,
+      "fundo": "automático (pela roupa)",
+      "resolucao": "normal",
+      "negativo": "drink, glass, bottle, items on tray, gloves",
+      "estilo": "Retrô PC-98",
+      "paleta": "icarusavery-256.hex",
+      "largura": 0,
+      "altura": 0,
+      "ocupar": 0.92,
+      "grade": 0,
+      "cores_max": 0,
+      "contorno": true,
+      "modelo": "animagine-xl-4.0-opt.safetensors",
+      "lora": "pixel-art-xl.safetensors",
+      "forca_lora": 1.0,
+      "lora_extra": "automática",
+      "forca_lora_extra": 0.6,
+      "detalhes": 0.0,
+      "personagem": [
+        "4",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "CharLabGerar",
+    "inputs": {
+      "seed": 7100,
+      "variacoes": 2,
+      "extra_positivo": "",
+      "extra_negativo": "",
+      "personagem": [
+        "5",
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "CharLabTirarFundo",
+    "inputs": {
+      "modelo_fundo": "birefnet.safetensors",
+      "recorte_por_cor": true,
+      "imagem": [
+        "6",
+        0
+      ]
+    }
+  },
+  "8": {
+    "class_type": "CharLabPixelar",
+    "inputs": {
+      "ampliar_previa": 4,
+      "imagem": [
+        "7",
+        0
+      ],
+      "mascara": [
+        "7",
+        1
+      ],
+      "personagem": [
+        "6",
+        1
+      ]
+    }
+  },
+  "9": {
+    "class_type": "CharLabSalvar",
+    "inputs": {
+      "nome": "",
+      "ampliado": 4,
+      "recortar": true,
+      "sprite": [
+        "8",
+        0
+      ],
+      "alfa": [
+        "8",
+        1
+      ],
+      "personagem": [
+        "5",
+        0
+      ]
+    }
+  }
+}

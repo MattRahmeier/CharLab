@@ -1,0 +1,841 @@
+{
+ "nodeDefs": {
+  "CharLabCorpo": {
+   "display_name": "CharLab 1 · Character (body)",
+   "description": "Step 1: who the character is (name, appearance and body). Starts the chain: connect the output to Outfit.",
+   "inputs": {
+    "nome": {
+     "name": "name",
+     "tooltip": "Character name (becomes the folder in output/CharLab and the library name)."
+    },
+    "biblioteca": {
+     "name": "saved character",
+     "tooltip": "Saved character: appearance, style and models come from the library (and its trained LoRA)."
+    },
+    "aparencia": {
+     "name": "appearance (in English)",
+     "tooltip": "Who they are, body, face, hair and eyes, as English comma-separated tags (Danbooru style): 1girl, solo, adult woman, body, skin, hair, eyes."
+    },
+    "corpo": {
+     "name": "adjust body",
+     "tooltip": "Turn on to use the body sliders below."
+    },
+    "corpo_pernas": {
+     "name": "legs",
+     "tooltip": "Negative: shorter. Positive: longer."
+    },
+    "corpo_coxas": {
+     "name": "thighs",
+     "tooltip": "Thigh thickness, -1 to 1."
+    },
+    "corpo_bunda": {
+     "name": "butt",
+     "tooltip": "Butt size, -1 to 1."
+    },
+    "corpo_seios": {
+     "name": "breasts",
+     "tooltip": "Breast size, -1 to 1."
+    },
+    "corpo_gordura": {
+     "name": "fat",
+     "tooltip": "Negative: thinner. Positive: heavier."
+    },
+    "corpo_musculos": {
+     "name": "muscles",
+     "tooltip": "Muscle definition, -1 to 1."
+    },
+    "personagem": {
+     "name": "character",
+     "tooltip": "Sheet from the previous node of the chain. Unconnected: defaults."
+    }
+   },
+   "outputs": {
+    "0": {
+     "name": "character"
+    }
+   }
+  },
+  "CharLabRoupa": {
+   "display_name": "CharLab 2 · Outfit",
+   "description": "Step 2: what they wear, how much, and the underwear. Adults only (safety lock is always on).",
+   "inputs": {
+    "roupa": {
+     "name": "outfit (in English)",
+     "tooltip": "Top to bottom, each piece with its color, in English: top → bottom → socks → shoes → accessories."
+    },
+    "nivel_roupa": {
+     "name": "amount of clothing",
+     "tooltip": "Amount of clothing: 2 swimwear, 3 light, 4 full. Adults only."
+    },
+    "intima_tipo": {
+     "name": "underwear",
+     "tooltip": "Underwear for levels 1 and 2. 'custom' opens a text field."
+    },
+    "roupa_intima": {
+     "name": "underwear (write, in English)",
+     "tooltip": "Underwear in English tags, when 'custom' is picked."
+    },
+    "personagem": {
+     "name": "character",
+     "tooltip": "Sheet from the previous node of the chain. Unconnected: defaults."
+    }
+   },
+   "outputs": {
+    "0": {
+     "name": "character"
+    }
+   }
+  },
+  "CharLabPose": {
+   "display_name": "CharLab 3 · Pose and scene",
+   "description": "Step 3: pose, action, expression, scene and other characters.",
+   "inputs": {
+    "pose_corpo": {
+     "name": "pose",
+     "tooltip": "Whole-body pose (crouching, kneeling, lying, picking something up...)."
+    },
+    "objeto": {
+     "name": "held object (in English)",
+     "tooltip": "Only for poses with an object: what is held or used, in English."
+    },
+    "acao": {
+     "name": "action",
+     "tooltip": "Action, separate from the pose. Adults only."
+    },
+    "parceiro": {
+     "name": "partner (in English)",
+     "tooltip": "Only for two-person actions: the other character, in English tags."
+    },
+    "pose": {
+     "name": "pose detail (in English)",
+     "tooltip": "Extra pose and action tags in English."
+    },
+    "gesto_maos": {
+     "name": "hands",
+     "tooltip": "Hand gesture."
+    },
+    "expressao": {
+     "name": "expression",
+     "tooltip": "Facial expression."
+    },
+    "cenario": {
+     "name": "scene",
+     "tooltip": "Where the scene happens. 'nenhum' = flat background that Remove Background cuts out."
+    },
+    "grupo": {
+     "name": "how many people",
+     "tooltip": "How many characters in the image. All adults."
+    },
+    "companheiro_1": {
+     "name": "companion 1 (already created)",
+     "tooltip": "A saved character that joins the scene, by name."
+    },
+    "companheiro_2": {
+     "name": "companion 2 (already created)",
+     "tooltip": "Another saved character."
+    },
+    "outros": {
+     "name": "other people (in English, 1 per line)",
+     "tooltip": "For 2 or 3 characters: one line per extra character, in English tags."
+    },
+    "personagem": {
+     "name": "character",
+     "tooltip": "Sheet from the previous node of the chain. Unconnected: defaults."
+    }
+   },
+   "outputs": {
+    "0": {
+     "name": "character"
+    }
+   }
+  },
+  "CharLabCamera": {
+   "display_name": "CharLab 4 · Camera",
+   "description": "Step 4: shot, angle, focus, lens, camera, filter and color tone.",
+   "inputs": {
+    "enquadramento": {
+     "name": "shot type",
+     "tooltip": "Full body, bust, selfies, posed photo, tripod photo or candid. The crop and camera position are automatic."
+    },
+    "angulo": {
+     "name": "camera angle",
+     "tooltip": "Camera angle, added to the shot type."
+    },
+    "foco": {
+     "name": "highlight",
+     "tooltip": "What is highlighted in the photo. 'automático' = the shot's crop."
+    },
+    "foco_outro": {
+     "name": "highlight (in English)",
+     "tooltip": "Only with highlight = other: describe it in English tags."
+    },
+    "lente": {
+     "name": "lens",
+     "tooltip": "Lens: changes perspective and blur."
+    },
+    "camera": {
+     "name": "camera",
+     "tooltip": "Camera that took the picture. Works best in realistic."
+    },
+    "filtro": {
+     "name": "filter",
+     "tooltip": "Color or light filter."
+    },
+    "tom": {
+     "name": "color tone",
+     "tooltip": "Overall color tone."
+    },
+    "personagem": {
+     "name": "character",
+     "tooltip": "Sheet from the previous node of the chain. Unconnected: defaults."
+    }
+   },
+   "outputs": {
+    "0": {
+     "name": "character"
+    }
+   }
+  },
+  "CharLabEstilo": {
+   "display_name": "CharLab 5 · Style and models",
+   "description": "Step 5: image type (sprite, anime, realistic), style, palette, size, model and LoRAs. Connect to Generate.",
+   "inputs": {
+    "tipo": {
+     "name": "image type",
+     "tooltip": "What to generate: sprite (real pixel art), anime (illustration) or realistic (photo, Krea2). Picks the model, LoRAs and prompt style."
+    },
+    "estilo": {
+     "name": "pixel style",
+     "tooltip": "Style tag set (presets.json)."
+    },
+    "paleta": {
+     "name": "colors (palette)",
+     "tooltip": "Free colors, a console system (Game Boy, NES, SNES...) or a .hex palette."
+    },
+    "resolucao": {
+     "name": "sprite size",
+     "tooltip": "How many pixels the sprite has."
+    },
+    "fundo": {
+     "name": "background color",
+     "tooltip": "Flat color the model draws on; Remove Background cuts by that color."
+    },
+    "contorno": {
+     "name": "dark outline",
+     "tooltip": "Dark colored outline on the silhouette."
+    },
+    "detalhes": {
+     "name": "keep small details",
+     "tooltip": "Keep small details when reducing: 0 = median color of each block; 0.2 to 0.35 keeps eyes, mouth, buckles."
+    },
+    "negativo": {
+     "name": "avoid (in English)",
+     "tooltip": "What to avoid, only for this character (e.g. green hair)."
+    },
+    "modelo": {
+     "name": "drawing model",
+     "tooltip": "Drawing model (checkpoint)."
+    },
+    "lora": {
+     "name": "extra style (LoRA)",
+     "tooltip": "Pixel-art LoRA."
+    },
+    "forca_lora": {
+     "name": "extra style strength",
+     "tooltip": "Strength of the pixel-art LoRA."
+    },
+    "lora_extra": {
+     "name": "2nd extra style (LoRA)",
+     "tooltip": "A second LoRA on top."
+    },
+    "forca_lora_extra": {
+     "name": "2nd style strength",
+     "tooltip": "Strength of the second LoRA."
+    },
+    "avancado": {
+     "name": "advanced (manual)",
+     "tooltip": "Off: size, grid and colors are automatic. On: shows the manual fields."
+    },
+    "largura": {
+     "name": "width (px)",
+     "tooltip": "Final width in px. 0 = automatic."
+    },
+    "altura": {
+     "name": "height (px)",
+     "tooltip": "Final height in px. 0 = automatic."
+    },
+    "ocupar": {
+     "name": "bust margin",
+     "tooltip": "Bust only: how much of the height the picture fills."
+    },
+    "grade": {
+     "name": "block size (px)",
+     "tooltip": "Size of the model's fake pixel. 0 = detect."
+    },
+    "cores_max": {
+     "name": "max colors",
+     "tooltip": "Color limit of the sprite. 0 = automatic."
+    },
+    "personagem": {
+     "name": "character",
+     "tooltip": "Sheet from the previous node of the chain. Unconnected: defaults."
+    }
+   },
+   "outputs": {
+    "0": {
+     "name": "character"
+    }
+   }
+  },
+  "CharLabPersonagem": {
+   "display_name": "CharLab Character (all in one)",
+   "description": "The whole character sheet in one node (the chain nodes 1 to 5, together).",
+   "inputs": {
+    "tipo": {
+     "name": "image type",
+     "tooltip": "What to generate: sprite (real pixel art), anime (illustration) or realistic (photo, Krea2). Picks the model, LoRAs and prompt style."
+    },
+    "nome": {
+     "name": "name",
+     "tooltip": "Character name (becomes the folder in output/CharLab and the library name)."
+    },
+    "biblioteca": {
+     "name": "saved character",
+     "tooltip": "Saved character: appearance, style and models come from the library (and its trained LoRA)."
+    },
+    "aparencia": {
+     "name": "appearance (in English)",
+     "tooltip": "Who they are, body, face, hair and eyes, as English comma-separated tags (Danbooru style): 1girl, solo, adult woman, body, skin, hair, eyes."
+    },
+    "corpo": {
+     "name": "adjust body",
+     "tooltip": "Turn on to use the body sliders below."
+    },
+    "corpo_pernas": {
+     "name": "legs",
+     "tooltip": "Negative: shorter. Positive: longer."
+    },
+    "corpo_coxas": {
+     "name": "thighs",
+     "tooltip": "Thigh thickness, -1 to 1."
+    },
+    "corpo_bunda": {
+     "name": "butt",
+     "tooltip": "Butt size, -1 to 1."
+    },
+    "corpo_seios": {
+     "name": "breasts",
+     "tooltip": "Breast size, -1 to 1."
+    },
+    "corpo_gordura": {
+     "name": "fat",
+     "tooltip": "Negative: thinner. Positive: heavier."
+    },
+    "corpo_musculos": {
+     "name": "muscles",
+     "tooltip": "Muscle definition, -1 to 1."
+    },
+    "ver_roupa": {
+     "name": "outfit fields",
+     "tooltip": "Show or hide the outfit fields. Does not change the result."
+    },
+    "roupa": {
+     "name": "outfit (in English)",
+     "tooltip": "Top to bottom, each piece with its color, in English: top → bottom → socks → shoes → accessories."
+    },
+    "nivel_roupa": {
+     "name": "amount of clothing",
+     "tooltip": "Amount of clothing: 2 swimwear, 3 light, 4 full. Adults only."
+    },
+    "intima_tipo": {
+     "name": "underwear",
+     "tooltip": "Underwear for levels 1 and 2. 'custom' opens a text field."
+    },
+    "roupa_intima": {
+     "name": "underwear (write, in English)",
+     "tooltip": "Underwear in English tags, when 'custom' is picked."
+    },
+    "ver_pose": {
+     "name": "pose fields",
+     "tooltip": "Show or hide the pose fields."
+    },
+    "pose_corpo": {
+     "name": "pose",
+     "tooltip": "Whole-body pose (crouching, kneeling, lying, picking something up...)."
+    },
+    "objeto": {
+     "name": "held object (in English)",
+     "tooltip": "Only for poses with an object: what is held or used, in English."
+    },
+    "acao": {
+     "name": "action",
+     "tooltip": "Action, separate from the pose. Adults only."
+    },
+    "parceiro": {
+     "name": "partner (in English)",
+     "tooltip": "Only for two-person actions: the other character, in English tags."
+    },
+    "pose": {
+     "name": "pose detail (in English)",
+     "tooltip": "Extra pose and action tags in English."
+    },
+    "gesto_maos": {
+     "name": "hands",
+     "tooltip": "Hand gesture."
+    },
+    "expressao": {
+     "name": "expression",
+     "tooltip": "Facial expression."
+    },
+    "ver_cena": {
+     "name": "camera and scene fields",
+     "tooltip": "Show or hide the camera and scene fields."
+    },
+    "enquadramento": {
+     "name": "shot type",
+     "tooltip": "Full body, bust, selfies, posed photo, tripod photo or candid. The crop and camera position are automatic."
+    },
+    "angulo": {
+     "name": "camera angle",
+     "tooltip": "Camera angle, added to the shot type."
+    },
+    "foco": {
+     "name": "highlight",
+     "tooltip": "What is highlighted in the photo. 'automático' = the shot's crop."
+    },
+    "foco_outro": {
+     "name": "highlight (in English)",
+     "tooltip": "Only with highlight = other: describe it in English tags."
+    },
+    "cenario": {
+     "name": "scene",
+     "tooltip": "Where the scene happens. 'nenhum' = flat background that Remove Background cuts out."
+    },
+    "grupo": {
+     "name": "how many people",
+     "tooltip": "How many characters in the image. All adults."
+    },
+    "companheiro_1": {
+     "name": "companion 1 (already created)",
+     "tooltip": "A saved character that joins the scene, by name."
+    },
+    "companheiro_2": {
+     "name": "companion 2 (already created)",
+     "tooltip": "Another saved character."
+    },
+    "outros": {
+     "name": "other people (in English, 1 per line)",
+     "tooltip": "For 2 or 3 characters: one line per extra character, in English tags."
+    },
+    "ver_estilo": {
+     "name": "style fields",
+     "tooltip": "Show or hide the style fields."
+    },
+    "estilo": {
+     "name": "pixel style",
+     "tooltip": "Style tag set (presets.json)."
+    },
+    "paleta": {
+     "name": "colors (palette)",
+     "tooltip": "Free colors, a console system (Game Boy, NES, SNES...) or a .hex palette."
+    },
+    "resolucao": {
+     "name": "sprite size",
+     "tooltip": "How many pixels the sprite has."
+    },
+    "fundo": {
+     "name": "background color",
+     "tooltip": "Flat color the model draws on; Remove Background cuts by that color."
+    },
+    "contorno": {
+     "name": "dark outline",
+     "tooltip": "Dark colored outline on the silhouette."
+    },
+    "detalhes": {
+     "name": "keep small details",
+     "tooltip": "Keep small details when reducing: 0 = median color of each block; 0.2 to 0.35 keeps eyes, mouth, buckles."
+    },
+    "negativo": {
+     "name": "avoid (in English)",
+     "tooltip": "What to avoid, only for this character (e.g. green hair)."
+    },
+    "ver_modelos": {
+     "name": "model fields",
+     "tooltip": "Show or hide the model fields."
+    },
+    "modelo": {
+     "name": "drawing model",
+     "tooltip": "Drawing model (checkpoint)."
+    },
+    "lora": {
+     "name": "extra style (LoRA)",
+     "tooltip": "Pixel-art LoRA."
+    },
+    "forca_lora": {
+     "name": "extra style strength",
+     "tooltip": "Strength of the pixel-art LoRA."
+    },
+    "lora_extra": {
+     "name": "2nd extra style (LoRA)",
+     "tooltip": "A second LoRA on top."
+    },
+    "forca_lora_extra": {
+     "name": "2nd style strength",
+     "tooltip": "Strength of the second LoRA."
+    },
+    "avancado": {
+     "name": "advanced (manual)",
+     "tooltip": "Off: size, grid and colors are automatic. On: shows the manual fields."
+    },
+    "largura": {
+     "name": "width (px)",
+     "tooltip": "Final width in px. 0 = automatic."
+    },
+    "altura": {
+     "name": "height (px)",
+     "tooltip": "Final height in px. 0 = automatic."
+    },
+    "ocupar": {
+     "name": "bust margin",
+     "tooltip": "Bust only: how much of the height the picture fills."
+    },
+    "grade": {
+     "name": "block size (px)",
+     "tooltip": "Size of the model's fake pixel. 0 = detect."
+    },
+    "cores_max": {
+     "name": "max colors",
+     "tooltip": "Color limit of the sprite. 0 = automatic."
+    }
+   },
+   "outputs": {
+    "0": {
+     "name": "character"
+    }
+   }
+  },
+  "CharLabDescrever": {
+   "display_name": "CharLab Describe (text → sheet)",
+   "description": "Write the character in your own words; the local Qwen fills appearance, outfit and expression.",
+   "inputs": {
+    "personagem": {
+     "name": "character",
+     "tooltip": "Sheet from the previous node of the chain. Unconnected: defaults."
+    },
+    "descricao": {
+     "name": "description (in your language)",
+     "tooltip": "The character, in your own words."
+    },
+    "seed": {
+     "name": "variation number",
+     "tooltip": "Variation number: change it for another result."
+    }
+   },
+   "outputs": {
+    "0": {
+     "name": "character"
+    },
+    "1": {
+     "name": "text"
+    }
+   }
+  },
+  "CharLabGerar": {
+   "display_name": "CharLab Generate",
+   "description": "Generates the character (raw image) from the sheet. Then: Remove background → Pixelate → Save.",
+   "inputs": {
+    "personagem": {
+     "name": "character",
+     "tooltip": "Sheet from the previous node of the chain. Unconnected: defaults."
+    },
+    "seed": {
+     "name": "variation number",
+     "tooltip": "Variation number: change it for another result."
+    },
+    "variacoes": {
+     "name": "how many options",
+     "tooltip": "How many options to generate at once."
+    },
+    "extra_positivo": {
+     "name": "also ask for (in English)",
+     "tooltip": "Extra tags for this generation only."
+    },
+    "extra_negativo": {
+     "name": "also avoid (in English)",
+     "tooltip": "Extra things to avoid in this generation only."
+    },
+    "referencia": {
+     "name": "reference",
+     "tooltip": "Reference image settings."
+    }
+   },
+   "outputs": {
+    "0": {
+     "name": "image"
+    },
+    "1": {
+     "name": "character"
+    },
+    "2": {
+     "name": "prompt"
+    }
+   }
+  },
+  "CharLabTirarFundo": {
+   "display_name": "CharLab Remove background",
+   "description": "Character mask by the flat background color, with BiRefNet as backup.",
+   "inputs": {
+    "imagem": {
+     "name": "image",
+     "tooltip": "Input image."
+    },
+    "modelo_fundo": {
+     "name": "background remover",
+     "tooltip": "Background removal model."
+    },
+    "recorte_por_cor": {
+     "name": "cut out by color",
+     "tooltip": "Cut out by the flat background color; off = BiRefNet only."
+    }
+   },
+   "outputs": {
+    "0": {
+     "name": "image"
+    },
+    "1": {
+     "name": "mask"
+    },
+    "2": {
+     "name": "preview"
+    }
+   }
+  },
+  "CharLabPixelar": {
+   "display_name": "CharLab Pixelate",
+   "description": "Reduces to true pixel art: one pixel per block, palette, outline, transparent background.",
+   "inputs": {
+    "imagem": {
+     "name": "image",
+     "tooltip": "Input image."
+    },
+    "personagem": {
+     "name": "character",
+     "tooltip": "Sheet from the previous node of the chain. Unconnected: defaults."
+    },
+    "mascara": {
+     "name": "mask",
+     "tooltip": "Character mask."
+    },
+    "ampliar_previa": {
+     "name": "preview zoom",
+     "tooltip": "Preview zoom."
+    }
+   },
+   "outputs": {
+    "0": {
+     "name": "sprite"
+    },
+    "1": {
+     "name": "alpha"
+    },
+    "2": {
+     "name": "preview"
+    },
+    "3": {
+     "name": "stats"
+    }
+   }
+  },
+  "CharLabReferencia": {
+   "display_name": "CharLab Reference image",
+   "description": "Makes the generation follow a reference image (only one you have the right to use).",
+   "inputs": {
+    "imagem": {
+     "name": "image",
+     "tooltip": "Input image."
+    },
+    "modo": {
+     "name": "mode",
+     "tooltip": "img2img copies colors and composition; ip-adapter copies the look without the pose."
+    },
+    "forca": {
+     "name": "strength",
+     "tooltip": "How strongly this applies."
+    }
+   },
+   "outputs": {
+    "0": {
+     "name": "reference"
+    }
+   }
+  },
+  "CharLabGuardarBiblioteca": {
+   "display_name": "CharLab Save to Library",
+   "description": "Saves the character and its pictures to the library, to keep it consistent and train it.",
+   "inputs": {
+    "personagem": {
+     "name": "character",
+     "tooltip": "Sheet from the previous node of the chain. Unconnected: defaults."
+    },
+    "imagens": {
+     "name": "images",
+     "tooltip": "Images to keep."
+    },
+    "atualizar_ficha": {
+     "name": "update the sheet",
+     "tooltip": "Overwrite the saved identity with the current sheet."
+    }
+   },
+   "outputs": {}
+  },
+  "CharLabDadosTreino": {
+   "display_name": "CharLab Training data",
+   "description": "Hands a library character's pictures and caption to ComfyUI's training nodes.",
+   "inputs": {
+    "personagem": {
+     "name": "character",
+     "tooltip": "Sheet from the previous node of the chain. Unconnected: defaults."
+    },
+    "lado": {
+     "name": "image size (px)",
+     "tooltip": "Training image size in px."
+    }
+   },
+   "outputs": {
+    "0": {
+     "name": "images"
+    },
+    "1": {
+     "name": "caption"
+    },
+    "2": {
+     "name": "prefix"
+    }
+   }
+  },
+  "CharLabCarregarSprite": {
+   "display_name": "CharLab Load Sprite",
+   "description": "Loads a sprite PNG and separates transparency from the painted area.",
+   "inputs": {
+    "image": {
+     "name": "image",
+     "tooltip": "Sprite PNG. Paint the area with the Mask Editor."
+    },
+    "area_arquivo": {
+     "name": "area (file)",
+     "tooltip": "Optional mask file, used by the command line."
+    }
+   },
+   "outputs": {
+    "0": {
+     "name": "sprite"
+    },
+    "1": {
+     "name": "alpha"
+    },
+    "2": {
+     "name": "painted area"
+    }
+   }
+  },
+  "CharLabInpaint": {
+   "display_name": "CharLab Change a part (inpaint)",
+   "description": "Redraws only the painted area (e.g. the outfit), keeping the pose pixel by pixel.",
+   "inputs": {
+    "personagem": {
+     "name": "character",
+     "tooltip": "Sheet from the previous node of the chain. Unconnected: defaults."
+    },
+    "sprite": {
+     "name": "sprite",
+     "tooltip": "Pixel-art sprite."
+    },
+    "alfa": {
+     "name": "alpha",
+     "tooltip": "Transparency mask."
+    },
+    "area_pintada": {
+     "name": "painted area",
+     "tooltip": "Area painted in the Mask Editor."
+    },
+    "novo": {
+     "name": "what to draw (in English)",
+     "tooltip": "What to draw in the painted area, in English tags."
+    },
+    "evitar": {
+     "name": "avoid (in English)",
+     "tooltip": "What must not appear."
+    },
+    "forca": {
+     "name": "strength",
+     "tooltip": "How strongly this applies."
+    },
+    "crescer": {
+     "name": "may grow (px)",
+     "tooltip": "How many px the area may grow outside the silhouette."
+    },
+    "seed": {
+     "name": "variation number",
+     "tooltip": "Variation number: change it for another result."
+    },
+    "variacoes": {
+     "name": "how many options",
+     "tooltip": "How many options to generate at once."
+    },
+    "modelo_fundo": {
+     "name": "background remover",
+     "tooltip": "Background removal model."
+    },
+    "ampliar_previa": {
+     "name": "preview zoom",
+     "tooltip": "Preview zoom."
+    }
+   },
+   "outputs": {
+    "0": {
+     "name": "sprite"
+    },
+    "1": {
+     "name": "alpha"
+    },
+    "2": {
+     "name": "preview"
+    },
+    "3": {
+     "name": "raw"
+    }
+   }
+  },
+  "CharLabSalvar": {
+   "display_name": "CharLab Save PNG",
+   "description": "Saves the PNGs to output/CharLab/<name>/.",
+   "inputs": {
+    "sprite": {
+     "name": "sprite",
+     "tooltip": "Pixel-art sprite."
+    },
+    "alfa": {
+     "name": "alpha",
+     "tooltip": "Transparency mask."
+    },
+    "personagem": {
+     "name": "character",
+     "tooltip": "Sheet from the previous node of the chain. Unconnected: defaults."
+    },
+    "nome": {
+     "name": "name",
+     "tooltip": "Character name (becomes the folder in output/CharLab and the library name)."
+    },
+    "ampliado": {
+     "name": "save enlarged (×)",
+     "tooltip": "Also save an enlarged copy (x times)."
+    },
+    "recortar": {
+     "name": "trim the excess",
+     "tooltip": "Trim empty space around the sprite."
+    }
+   },
+   "outputs": {}
+  }
+ }
+}

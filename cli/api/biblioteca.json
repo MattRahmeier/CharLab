@@ -1,0 +1,88 @@
+{
+  "1": {
+    "class_type": "CharLabPersonagem",
+    "inputs": {
+      "nome": "minha personagem",
+      "aparencia": "1girl, solo, adult woman, long silver hair, blue eyes, mole under eye, tall",
+      "roupa": "black turtleneck, long coat, jeans, boots",
+      "nivel_roupa": 4,
+      "biblioteca": "nenhum (personagem livre)",
+      "expressao": "da ficha (sem mudar)",
+      "foco": "automático (pelo enquadramento)",
+      "foco_outro": "",
+      "gesto_maos": "nenhum",
+      "tipo": "sprite (pixel art)",
+      "cenario": "nenhum (fundo liso, recorta)",
+      "companheiro_1": "nenhum",
+      "companheiro_2": "nenhum",
+      "avancado": false,
+      "fundo": "automático (pela roupa)",
+      "resolucao": "normal",
+      "roupa_intima": "",
+      "intima_tipo": "automática (pelo nível)",
+      "pose_corpo": "da ficha (sem mudar)",
+      "objeto": "",
+      "grupo": "1 personagem (solo)",
+      "outros": "",
+      "angulo": "automático (pelo enquadramento)",
+      "corpo": false,
+      "corpo_pernas": 0.0,
+      "corpo_coxas": 0.0,
+      "corpo_bunda": 0.0,
+      "corpo_seios": 0.0,
+      "corpo_gordura": 0.0,
+      "corpo_musculos": 0.0,
+      "acao": "nenhuma",
+      "parceiro": "",
+      "ver_roupa": true,
+      "ver_pose": true,
+      "ver_cena": true,
+      "ver_estilo": true,
+      "ver_modelos": false,
+      "pose": "",
+      "negativo": "",
+      "enquadramento": "corpo inteiro",
+      "estilo": "Retrô PC-98",
+      "paleta": "icarusavery-256.hex",
+      "largura": 0,
+      "altura": 0,
+      "ocupar": 0.92,
+      "grade": 0,
+      "cores_max": 0,
+      "contorno": true,
+      "modelo": "animagine-xl-4.0-opt.safetensors",
+      "lora": "pixel-art-xl.safetensors",
+      "forca_lora": 1.0,
+      "lora_extra": "automática",
+      "forca_lora_extra": 0.6,
+      "detalhes": 0.0
+    }
+  },
+  "2": {
+    "class_type": "CharLabGerar",
+    "inputs": {
+      "seed": 4242,
+      "variacoes": 4,
+      "extra_positivo": "",
+      "extra_negativo": "",
+      "personagem": [
+        "1",
+        0
+      ]
+    }
+  },
+  "4": {
+    "class_type": "CharLabGuardarBiblioteca",
+    "inputs": {
+      "atualizar_ficha": true,
+      "imagens": [
+        "2",
+        0
+      ],
+      "personagem": [
+        "2",
+        1
+      ]
+    }
+  }
+}

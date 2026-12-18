@@ -1,0 +1,88 @@
+{
+  "1": {
+    "class_type": "CharLabDadosTreino",
+    "inputs": {
+      "personagem": "(escolha)",
+      "lado": 768
+    }
+  },
+  "2": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "animagine-xl-4.0-opt.safetensors"
+    }
+  },
+  "3": {
+    "class_type": "MakeTrainingDataset",
+    "inputs": {
+      "texts": [
+        "1",
+        1
+      ],
+      "images": [
+        "1",
+        0
+      ],
+      "vae": [
+        "2",
+        2
+      ],
+      "clip": [
+        "2",
+        1
+      ]
+    }
+  },
+  "4": {
+    "class_type": "TrainLoraNode",
+    "inputs": {
+      "batch_size": 1,
+      "grad_accumulation_steps": 1,
+      "steps": 400,
+      "learning_rate": 0.0002,
+      "rank": 16,
+      "optimizer": "AdamW",
+      "loss_function": "MSE",
+      "seed": 0,
+      "training_dtype": "bf16",
+      "lora_dtype": "bf16",
+      "quantized_backward": false,
+      "algorithm": "LoRA",
+      "gradient_checkpointing": true,
+      "checkpoint_depth": 1,
+      "offloading": false,
+      "existing_lora": "[None]",
+      "bucket_mode": false,
+      "bypass_mode": false,
+      "model": [
+        "2",
+        0
+      ],
+      "latents": [
+        "3",
+        0
+      ],
+      "positive": [
+        "3",
+        1
+      ]
+    }
+  },
+  "5": {
+    "class_type": "SaveLoRA",
+    "inputs": {
+      "prefix": [
+        "1",
+        2
+      ],
+      "steps": [
+        "4",
+        2
+      ],
+      "lora": [
+        "4",
+        0
+      ]
+    }
+  }
+}
